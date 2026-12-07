@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import { SearchOverlay } from './components/SearchOverlay';
 import { QuizModal } from './components/QuizModal';
 import { ContactModal } from './components/ContactModal';
+import { programs } from './data/programs';
 
 function useHashRoute() {
   const [hash, setHash] = useState(() => window.location.hash);
@@ -36,12 +37,25 @@ export default function App() {
   const openContact = useCallback(() => setContactOpen(true), []);
   const closeContact = useCallback(() => setContactOpen(false), []);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [hash]);
+  const path = hash.replace(/^#/, '').split('?')[0] || '/';
+  const programMatch = path.match(/^\/program\/([\w-]+)$/);
 
-  const programMatch = hash.match(/^#\/program\/([\w-]+)/);
-  const path = programMatch ? programMatch[0] : hash.replace(/^#/, '').replace(/\?.*$/, '') || '/';
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const titles: Record<string, string> = {
+      '/programs': 'Образовательные программы',
+      '/about': 'Об академии',
+      '/admission': 'Поступление',
+      '/life': 'Студенческая жизнь',
+      '/projects': 'Проекты',
+      '/how-it-works': 'Как устроено обучение',
+    };
+    const programId = path.match(/^\/program\/([\w-]+)$/)?.[1];
+    const title = programId
+      ? programs.find((program) => program.id === programId)?.title ?? 'Программа не найдена'
+      : titles[path];
+    document.title = title ? `${title} — НАИТ` : 'НАИТ — Академия технологий в Новосибирске';
+  }, [path]);
 
   let page: React.ReactNode;
   if (programMatch) {
@@ -67,7 +81,7 @@ export default function App() {
         page = <HowItWorksPage />;
         break;
       default:
-        page = <Home onOpenQuiz={openQuiz} onOpenContact={openContact} />;
+        page = <Home onOpenQuiz={openQuiz} />;
     }
   }
 

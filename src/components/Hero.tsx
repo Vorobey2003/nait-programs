@@ -1,91 +1,66 @@
-import { ArrowRight, GraduationCap, Layers, Play, Users } from 'lucide-react';
+import { ArrowRight, BookOpen, Layers, Users } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { faculties, programs } from '../data/programs';
 import './Hero.css';
 
 interface HeroProps {
+  variant: 'home' | 'catalog';
   onOpenQuiz: () => void;
 }
 
-export function Hero({ onOpenQuiz }: HeroProps) {
+const facts = [
+  { icon: Layers, value: faculties.length, label: 'факультета' },
+  { icon: BookOpen, value: programs.length, label: 'программ в каталоге' },
+  { icon: Users, value: '6–12', label: 'учеников в группе' },
+];
+
+export function Hero({ variant, onOpenQuiz }: HeroProps) {
+  const isHome = variant === 'home';
+  const title: ReactNode = isHome
+    ? <>Учись.<br />Создавай.<br />Меняй мир.</>
+    : <>Образовательные<br />программы<br />наит<span className="hero-dot">.</span></>;
+
   return (
-    <section className="hero on-dark">
-      <div className="hero-inner container">
-        <div className="hero-content reveal in">
-          <p className="hero-overtitle">Академия технологий для детей и подростков</p>
-          <h1 className="hero-title">
-            Учись<span className="hero-dot">.</span>
-            <br />
-            Создавай<span className="hero-dot">.</span>
-            <br />
-            Меняй мир<span className="hero-dot">.</span>
-          </h1>
-          <p className="hero-description">
-            НАИТ — Новосибирская академия информационных технологий. Программирование, дизайн и 3D
-            для ребят 7–17 лет: небольшие группы, практика и проекты, которые видно родителям.
+    <section className={`campaign campaign--${variant} on-dark`}>
+      <div className="campaign-art" aria-hidden="true">
+        <img
+          className="campaign-photo"
+          src={import.meta.env.BASE_URL + `images/campaign-${variant}.webp`}
+          alt=""
+          fetchPriority="high"
+          width="1600"
+          height="900"
+        />
+      </div>
+      <div className="container campaign-inner">
+        <div className="campaign-copy">
+          {!isHome && <p className="campaign-label">Каталог программ</p>}
+          <h1 className="campaign-title">{title}</h1>
+          <p className="campaign-description">
+            {isHome
+              ? 'Академия технологий в Новосибирске для ребят 7–17 лет. От первых шагов в программировании, дизайне и 3D до собственных проектов и портфолио.'
+              : 'Программирование, дизайн и 3D для ребят 7–17 лет. Найдите программу по интересам и уровню подготовки.'}
           </p>
-          <div className="hero-actions">
-            <button type="button" className="btn btn-lime" onClick={onOpenQuiz}>
-              Подобрать программу <ArrowRight />
-            </button>
-            <a href="#/how-it-works" className="btn btn-outline-light">
-              <Play className="hero-play" /> Как устроено обучение
+          <div className="campaign-actions">
+            {isHome ? (
+              <a className="btn btn-lime" href="#/programs">Выбрать программу <ArrowRight /></a>
+            ) : (
+              <button className="btn btn-lime" type="button" onClick={onOpenQuiz}>
+                Подобрать программу <ArrowRight />
+              </button>
+            )}
+            <a className="btn btn-outline-light" href={isHome ? '#/about' : '#/how-it-works'}>
+              {isHome ? 'Об академии' : 'Как устроено обучение'}
             </a>
           </div>
-          <dl className="hero-stats">
-            <div className="hero-stat">
-              <Layers className="hero-stat-icon" aria-hidden="true" />
-              <div>
-                <dt className="visually-hidden">Факультетов</dt>
-                <dd className="hero-stat-value">3</dd>
-                <dd className="hero-stat-label">факультета</dd>
-              </div>
-            </div>
-            <div className="hero-stat">
-              <GraduationCap className="hero-stat-icon" aria-hidden="true" />
-              <div>
-                <dt className="visually-hidden">Возраст учеников</dt>
-                <dd className="hero-stat-value">7–17</dd>
-                <dd className="hero-stat-label">лет</dd>
-              </div>
-            </div>
-            <div className="hero-stat">
-              <Users className="hero-stat-icon" aria-hidden="true" />
-              <div>
-                <dt className="visually-hidden">Размер группы</dt>
-                <dd className="hero-stat-value">6–12</dd>
-                <dd className="hero-stat-label">в группе</dd>
-              </div>
-            </div>
-          </dl>
-        </div>
-
-        <div className="hero-visual" aria-hidden="true">
-          <svg className="hero-geometry" viewBox="0 0 700 520" fill="none">
-            <rect
-              x="30"
-              y="150"
-              width="340"
-              height="470"
-              rx="48"
-              fill="#3445DB"
-              transform="rotate(-11 30 150)"
-            />
-            <rect
-              x="360"
-              y="-20"
-              width="340"
-              height="470"
-              rx="48"
-              fill="#D9F478"
-              transform="rotate(13 360 -20)"
-            />
-          </svg>
-          <img
-            className="hero-photo"
-            src={import.meta.env.BASE_URL + 'images/hero-class.webp'}
-            alt="Ученик НАИТ за занятием в компьютерном классе"
-            width="760"
-            height="520"
-          />
+          <ul className="campaign-facts" aria-label="Академия в цифрах">
+            {facts.map(({ icon: Icon, value, label }) => (
+              <li key={label}>
+                <Icon aria-hidden="true" />
+                <div><strong>{value}</strong><span>{label}</span></div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

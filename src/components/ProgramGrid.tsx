@@ -1,40 +1,38 @@
 import { ArrowRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 import type { Program } from '../data/programs';
 import { facultyById } from '../data/programs';
+import { programCover } from '../data/programPresentation';
 import './ProgramGrid.css';
 
 interface ProgramGridProps {
   programs: Program[];
-  isFiltered: boolean;
+  title: ReactNode;
   showAllLink: boolean;
 }
 
-export function ProgramGrid({ programs, isFiltered, showAllLink }: ProgramGridProps) {
+export function ProgramGrid({ programs, title, showAllLink }: ProgramGridProps) {
   return (
     <section className="grid-section container" aria-labelledby="grid-title">
-      <div className="grid-header reveal">
+      <div className="grid-header">
         <h2 className="grid-title" id="grid-title">
-          {isFiltered ? 'Все программы' : 'Популярные программы'}
+          {title}
         </h2>
-        {showAllLink ? (
+        {showAllLink && (
           <a className="grid-all-link" href="#/programs?all=1">
             Смотреть все программы <ArrowRight size={16} />
-          </a>
-        ) : (
-          <a className="grid-all-link" href="#/programs">
-            Показать популярные <ArrowRight size={16} />
           </a>
         )}
       </div>
       {programs.length === 0 ? (
         <p className="grid-empty">
           По вашему запросу ничего не найдено. Попробуйте выбрать другой факультет или{' '}
-          <a href="#/programs">смотреть все программы</a>.
+          <a href="#/programs?all=1">посмотреть все программы</a>.
         </p>
       ) : (
         <ul className="grid-list">
           {programs.map((program) => (
-            <li key={program.id} className="reveal">
+            <li key={program.id}>
               <ProgramCard program={program} />
             </li>
           ))}
@@ -49,9 +47,9 @@ function ProgramCard({ program }: { program: Program }) {
   return (
     <article className="card">
       <a className="card-link" href={`#/program/${program.id}`} aria-label={program.title}>
-        <img className="card-image" src={program.image} alt="" loading="lazy" />
+        <img className="card-image" src={programCover(program)} alt="" loading="lazy" />
         <div className="card-overlay" aria-hidden="true" />
-        <div className="card-accent" aria-hidden="true" style={{ background: faculty.accent }} />
+        <div className="card-accent" aria-hidden="true" style={{ background: program.id === 'tech-ai' ? 'var(--lime)' : faculty.accent }} />
         <div className="card-chips">
           <span className="card-chip card-chip-category">{faculty.chip}</span>
           <span className="card-chip card-chip-format">{faculty.age}</span>

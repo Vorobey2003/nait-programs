@@ -1,81 +1,93 @@
-import { ArrowRight } from 'lucide-react';
-import { useReveal } from '../../hooks/useReveal';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { contacts } from '../../data/programs';
+import { useModal } from '../../hooks/useModal';
 import './pages.css';
 
 const gallery = [
-  { src: 'images/class-10.webp', alt: 'Занятие в компьютерном классе НАИТ' },
-  { src: 'images/class-14.webp', alt: 'Преподаватель помогает ученице за компьютером' },
-  { src: 'images/hero-class.webp', alt: 'Ученик НАИТ в наушниках за занятием' },
-  { src: 'images/class-11.webp', alt: 'Ученики поднимают руки на занятии' },
-  { src: 'images/class-12.webp', alt: 'Двое учеников работают за ноутбуками' },
-  { src: 'images/class-1.webp', alt: 'Группа учеников за компьютерами' },
+  { src: 'class-10.webp', label: 'Занятие в компьютерном классе' },
+  { src: 'class-14.webp', label: 'Разбор задачи с преподавателем' },
+  { src: 'class-12.webp', label: 'Работа за ноутбуками' },
+  { src: 'class-11.webp', label: 'Обсуждение на занятии' },
 ];
+const imagePath = import.meta.env.BASE_URL + 'images/';
+
+function PhotoViewer({ initial, onClose }: { initial: number; onClose: () => void }) {
+  const [active, setActive] = useState(initial);
+  const panel = useRef<HTMLDivElement>(null);
+  const shift = useCallback((direction: number) => {
+    setActive((value) => (value + gallery.length + direction) % gallery.length);
+  }, []);
+  useModal(panel, onClose);
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        shift(event.key === 'ArrowRight' ? 1 : -1);
+      }
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [shift]);
+
+  const photo = gallery[active];
+  return (
+    <div className="life-viewer on-dark" role="dialog" aria-modal="true" aria-label="Фотографии с занятий НАИТ" onClick={onClose}>
+      <div className="life-viewer-panel" ref={panel} onClick={(event) => event.stopPropagation()}>
+        <button className="life-viewer-close" type="button" onClick={onClose} aria-label="Закрыть фотографию"><X /></button>
+        <figure>
+          <img key={photo.src} src={imagePath + photo.src} alt={photo.label} />
+          <figcaption aria-live="polite">{photo.label} · {active + 1}/{gallery.length}</figcaption>
+        </figure>
+        <div className="life-viewer-nav">
+          <button type="button" onClick={() => shift(-1)} aria-label="Предыдущая фотография"><ArrowLeft /></button>
+          <button type="button" onClick={() => shift(1)} aria-label="Следующая фотография"><ArrowRight /></button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function LifePage() {
-  useReveal();
+  const [photo, openPhoto] = useState<number | null>(null);
+  const closePhoto = useCallback(() => openPhoto(null), []);
+
   return (
-    <main>
-      <div className="page-head container">
-        <p className="page-overtitle">Студенческая жизнь</p>
-        <h1 className="page-title">Занятия, проекты и общение</h1>
-        <p className="page-text">
-          Учебный год в НАИТ — это регулярные занятия в небольших группах, командные проекты и
-          защиты работ, на которых ребята показывают результат родителям. Актуальные события и
-          новости групп мы публикуем в соцсетях академии.
-        </p>
+    <main className="life-page">
+      <section className="life-cover on-dark">
+        <div className="container page-head life-head">
+          <div className="studio-enter">
+            <p className="page-overtitle studio-label">Студенческая жизнь</p>
+            <h1 className="page-title">Один день<br />в <em>академии.</em></h1>
+          </div>
+          <p className="page-text studio-enter">Обсуждения, работа за компьютерами и момент, когда наконец всё получилось. Загляните в классы НАИТ.</p>
+        </div>
+        <div className="container" aria-label="Фотографии с занятий НАИТ">
+          <div className="life-gallery">
+            {gallery.map(({ src, label }, index) => (
+              <button className="life-tile" type="button" key={src} onClick={() => openPhoto(index)} aria-label={`Открыть фотографию. ${label}`}>
+                <img src={imagePath + src} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
+                <span>{label}<Maximize2 size={18} aria-hidden="true" /></span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container page-section editorial-intro">
+        <h2 className="page-subtitle">Что происходит в НАИТ</h2>
+        <div className="editorial-links">
+          <a href={contacts.telegram} target="_blank" rel="noreferrer">Новости в Telegram <ArrowUpRight /></a>
+          <a href={contacts.vk} target="_blank" rel="noreferrer">Сообщество ВКонтакте <ArrowUpRight /></a>
+          <a href={contacts.gallery} target="_blank" rel="noreferrer">Фотогалерея академии <ArrowUpRight /></a>
+        </div>
+      </section>
+      <div className="container editorial-end">
+        <h2 className="page-subtitle">Найди своё направление</h2>
+        <a className="btn btn-lime" href="#/programs">Выбрать программу <ArrowRight /></a>
       </div>
-
-      <section className="page-section container" aria-labelledby="gallery-title">
-        <h2 className="page-subtitle reveal" id="gallery-title">
-          Как проходят занятия
-        </h2>
-        <div className="space-gallery reveal">
-          {gallery.map((img) => (
-            <img key={img.src} src={import.meta.env.BASE_URL + img.src} alt={img.alt} loading="lazy" />
-          ))}
-        </div>
-      </section>
-
-      <section className="page-section container" aria-labelledby="community-title">
-        <h2 className="page-subtitle reveal" id="community-title">
-          Сообщество академии
-        </h2>
-        <ul className="approach-list">
-          <li className="reveal">
-            <strong>Telegram-канал</strong>
-            <span>
-              Новости групп, события и работы учеников —{' '}
-              <a href={contacts.telegram} target="_blank" rel="noreferrer">
-                t.me/nait_nsk
-              </a>
-            </span>
-          </li>
-          <li className="reveal">
-            <strong>Сообщество ВКонтакте</strong>
-            <span>
-              Фото, видео и анонсы мероприятий —{' '}
-              <a href={contacts.vk} target="_blank" rel="noreferrer">
-                vk.com/nait_nsk
-              </a>
-            </span>
-          </li>
-          <li className="reveal">
-            <strong>Фотогалерея</strong>
-            <span>
-              Больше фотографий с занятий —{' '}
-              <a href={contacts.gallery} target="_blank" rel="noreferrer">
-                на наит.рф
-              </a>
-            </span>
-          </li>
-        </ul>
-        <div className="reveal" style={{ marginTop: 32 }}>
-          <a className="btn btn-lime" href="#/programs">
-            Выбрать программу <ArrowRight />
-          </a>
-        </div>
-      </section>
+      {photo !== null && <PhotoViewer initial={photo} onClose={closePhoto} />}
     </main>
   );
 }

@@ -8,20 +8,20 @@ interface CareerQuizBannerProps {
 export function CareerQuizBanner({ onOpenQuiz }: CareerQuizBannerProps) {
   return (
     <section className="banner-section container" aria-labelledby="quiz-title">
-      <div className="banner on-dark reveal">
+      <div className="banner on-dark">
         <img
           className="banner-image"
-          src={import.meta.env.BASE_URL + "images/class-14.webp"}
-          alt="Преподаватель НАИТ помогает ученице за компьютером"
+          src={import.meta.env.BASE_URL + "images/campaign-learning.webp"}
+          alt=""
           loading="lazy"
         />
         <div className="banner-content">
           <p className="banner-overtitle">Поможем с выбором</p>
-          <h3 className="banner-title" id="quiz-title">
-            Не знаете, какая программа подойдёт именно вам?
-          </h3>
+          <h2 className="banner-title" id="quiz-title">
+            Не знаете, какая программа подойдёт?
+          </h2>
           <p className="banner-description">
-            Пройдите короткий тест и получите персональную подборку направлений обучения.
+            Ответьте на три вопроса об интересах, возрасте и опыте ученика.
           </p>
         </div>
         <button type="button" className="btn btn-lime banner-button" onClick={onOpenQuiz}>

@@ -1,5 +1,6 @@
-import { ArrowLeft, ArrowRight, Clock, GraduationCap, Users, Wallet } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { facultyById, programs, topicById } from '../data/programs';
+import { programCover, programNotes } from '../data/programPresentation';
 import './ProgramPage.css';
 
 interface ProgramPageProps {
@@ -12,124 +13,72 @@ export function ProgramPage({ id, onOpenContact }: ProgramPageProps) {
 
   if (!program) {
     return (
-      <main className="program-page container">
-        <a className="program-back" href="#/programs">
-          <ArrowLeft size={16} /> Каталог программ
-        </a>
-        <h1 className="program-title">Программа не найдена</h1>
-        <p className="program-description">Проверьте ссылку или вернитесь в каталог.</p>
+      <main className="container page-head">
+        <a className="program-back" href="#/programs?all=1"><ArrowLeft size={16} /> Каталог программ</a>
+        <h1 className="page-title">Программа не найдена</h1>
+        <p className="page-text">Проверьте ссылку или вернитесь в каталог.</p>
       </main>
     );
   }
 
   const faculty = facultyById[program.faculty];
+  const notes = programNotes[program.id];
   const related = programs.filter((p) => p.faculty === program.faculty && p.id !== program.id).slice(0, 3);
 
   return (
-    <main className="program-page container">
-      <a className="program-back" href="#/programs">
-        <ArrowLeft size={16} /> Каталог программ
-      </a>
-      <div className="program-hero on-dark reveal in">
-        <img className="program-hero-image" src={program.image} alt="" />
-        <div className="program-hero-overlay" aria-hidden="true" />
-        <div className="program-hero-content">
-          <div className="program-chips">
-            <span className="card-chip card-chip-category">{faculty.chip}</span>
-            <span className="card-chip card-chip-format">{faculty.age}</span>
+    <main>
+      <section className="program-hero on-dark">
+        <div className="container program-hero-layout">
+          <div className="studio-enter">
+            <a className="program-back" href={`#/programs?f=${faculty.id}`}>
+              <ArrowLeft size={16} /> Каталог программ
+            </a>
+            <p className="program-eyebrow studio-label">{faculty.title} · {faculty.age}</p>
+            <h1 className="program-title">{program.title}</h1>
+            <p className="program-description">{program.description}</p>
+            <button type="button" className="btn btn-lime" onClick={onOpenContact}>Узнать о наборе <ArrowRight /></button>
           </div>
-          <h1 className="program-title">{program.title}</h1>
-          <p className="program-description">{program.description}</p>
-          <dl className="program-meta">
-            <div className="program-meta-item">
-              <Users size={18} aria-hidden="true" />
-              <div>
-                <dt>Формат</dt>
-                <dd>Очно · {faculty.groupSize}</dd>
-              </div>
-            </div>
-            <div className="program-meta-item">
-              <Clock size={18} aria-hidden="true" />
-              <div>
-                <dt>Нагрузка</dt>
-                <dd>{faculty.intensity}</dd>
-              </div>
-            </div>
-            <div className="program-meta-item">
-              <GraduationCap size={18} aria-hidden="true" />
-              <div>
-                <dt>Длительность</dt>
-                <dd>{faculty.duration}</dd>
-              </div>
-            </div>
-            <div className="program-meta-item">
-              <Wallet size={18} aria-hidden="true" />
-              <div>
-                <dt>Стоимость</dt>
-                <dd>{faculty.priceMonthly}</dd>
-              </div>
-            </div>
-          </dl>
-          <button type="button" className="btn btn-lime program-cta" onClick={onOpenContact}>
-            Записать ребёнка <ArrowRight />
-          </button>
-        </div>
-      </div>
-
-      <section className="program-details" aria-labelledby="details-title">
-        <div className="program-details-grid">
-          <div>
-            <h2 className="program-details-title" id="details-title">
-              Что входит в программу
-            </h2>
-            <p className="program-details-text">{faculty.description}</p>
-            <div className="program-topics">
-              {program.topics.map((t) => (
-                <span key={t} className="program-topic-chip">
-                  {topicById[t].title}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="program-price-box">
-            <h3>Стоимость факультета</h3>
-            <ul>
-              <li>
-                <span>Помесячная оплата</span>
-                <strong>{faculty.priceMonthly}</strong>
-              </li>
-              {faculty.priceYear && (
-                <li>
-                  <span>При оплате за год</span>
-                  <strong>{faculty.priceYear}</strong>
-                </li>
-              )}
-            </ul>
-            <p className="program-price-note">
-              Действуют скидки для многодетных семей и при оплате периода одним платежом. Точные
-              условия уточняйте в академии.
-            </p>
-            <button type="button" className="btn btn-lime" onClick={onOpenContact}>
-              Задать вопрос <ArrowRight />
-            </button>
+          <div className={`program-art program-art--${faculty.id}`}>
+            <img className="program-cover" src={programCover(program)} alt="" />
           </div>
         </div>
       </section>
 
+      <div className="container program-body">
+        <section aria-labelledby="details-title">
+          <h2 className="page-subtitle" id="details-title">О программе</h2>
+          {notes && <p className="program-details-text">{notes.text}</p>}
+          <p className="program-details-text">
+            {program.entry ? 'Подходит для знакомства с направлением.' : 'Если у ученика уже есть опыт, уточните подходящий уровень в приёмной комиссии.'}
+          </p>
+          <ul className="program-topics" aria-label="Темы программы">
+            {program.topics.map((topic) => <li key={topic}>{topicById[topic].title}</li>)}
+          </ul>
+          {notes && <a className="home-link" href={notes.url}>Подробнее на сайте академии <ArrowUpRight size={17} /></a>}
+        </section>
+
+        <aside className="program-info">
+          <h2>Условия факультета</h2>
+          <dl>
+            <div><dt>Возраст</dt><dd>{faculty.age}</dd></div>
+            <div><dt>Размер группы</dt><dd>{faculty.groupSize}</dd></div>
+            <div><dt>Нагрузка</dt><dd>{faculty.intensity}</dd></div>
+            <div><dt>Траектория</dt><dd>{faculty.duration}</dd></div>
+            <div><dt>Помесячная оплата</dt><dd>{faculty.priceMonthly}</dd></div>
+          </dl>
+          <a className="home-link" href="#/admission">Условия поступления <ArrowRight size={17} /></a>
+        </aside>
+      </div>
+
       {related.length > 0 && (
-        <section className="program-related" aria-labelledby="related-title">
-          <h2 className="program-related-title" id="related-title">
-            Ещё на {faculty.chip.toLowerCase()} факультете
-          </h2>
+        <section className="container program-related" aria-labelledby="related-title">
+          <h2 className="page-subtitle" id="related-title">Ещё на факультете</h2>
           <ul className="program-related-list">
-            {related.map((p) => (
-              <li key={p.id}>
-                <a className="program-related-card" href={`#/program/${p.id}`}>
-                  <img src={p.image} alt="" loading="lazy" />
-                  <div>
-                    <h3>{p.title}</h3>
-                    <p>{faculty.age} · {faculty.intensity}</p>
-                  </div>
+            {related.map((item) => (
+              <li key={item.id}>
+                <a href={`#/program/${item.id}`}>
+                  <img src={item.image} alt="" loading="lazy" />
+                  <span>{item.title}</span>
                   <ArrowRight size={18} aria-hidden="true" />
                 </a>
               </li>

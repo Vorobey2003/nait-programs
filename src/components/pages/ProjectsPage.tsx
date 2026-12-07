@@ -1,88 +1,87 @@
-import { ArrowRight } from 'lucide-react';
-import { useReveal } from '../../hooks/useReveal';
-import { faculties } from '../../data/programs';
+import { ArrowDown, ArrowRight, ArrowUpRight, Box, Gamepad2, LayoutTemplate } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { GameDemo, ModelDemo, WebDemo } from './ProjectDemos';
 import './pages.css';
+import './projects.css';
+
+const examples = [
+  {
+    title: 'Игра в Scratch',
+    task: 'Придумай правила, настрой движение героя и проверь, что происходит, когда он касается предмета.',
+    href: '#/program/prep-code',
+    label: 'Основы программирования',
+    icon: Gamepad2,
+    Demo: GameDemo,
+  },
+  {
+    title: 'Адаптивный сайт',
+    task: 'Собери первый экран и проверь, как меняется его композиция на телефоне. Текст и действия должны оставаться на виду.',
+    href: '#/program/tech-web',
+    label: 'Веб-разработка и боты',
+    icon: LayoutTemplate,
+    Demo: WebDemo,
+  },
+  {
+    title: 'Сцена в Blender',
+    task: 'Собери объект, выбери ракурс и настрой свет. Проверь, как форма выглядит с разных сторон.',
+    href: '#/program/graph-3d',
+    label: '3D-моделирование',
+    icon: Box,
+    Demo: ModelDemo,
+  },
+];
 
 export function ProjectsPage() {
-  useReveal();
+  const [selected, setSelected] = useState(0);
+  const workbenchRef = useRef<HTMLElement>(null);
+  const { title, task, href, label, Demo } = examples[selected];
+
+  function showDemos() {
+    workbenchRef.current?.scrollIntoView({ block: 'start' });
+    workbenchRef.current?.focus({ preventScroll: true });
+  }
+
   return (
-    <main>
-      <div className="page-head container">
-        <p className="page-overtitle">Проекты</p>
-        <h1 className="page-title">Проектная работа — ядро обучения</h1>
-        <p className="page-text">
-          Каждая программа НАИТ построена вокруг практических работ. Ученик получает задачу, собирает
-          проект самостоятельно или в команде и защищает результат. Так портфолио формируется на
-          протяжении всего обучения.
-        </p>
-      </div>
-
-      <section className="page-section container" aria-labelledby="format-title">
-        <h2 className="page-subtitle reveal" id="format-title">
-          Как устроен каждый проект
-        </h2>
-        <ol className="admission-steps">
-          <li className="reveal">
-            <span className="admission-number">1</span>
-            <div>
-              <strong>Задача</strong>
-              <p>Преподаватель формулирует цель и критерии — как в реальной работе, а не «на отметку».</p>
-            </div>
-          </li>
-          <li className="reveal">
-            <span className="admission-number">2</span>
-            <div>
-              <strong>Роли в команде</strong>
-              <p>Ребята распределяют роли, составляют план и собирают проект сами.</p>
-            </div>
-          </li>
-          <li className="reveal">
-            <span className="admission-number">3</span>
-            <div>
-              <strong>Защита</strong>
-              <p>Ученик показывает работу и объясняет решения — навык презентации результата.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section className="page-section container" aria-labelledby="amount-title">
-        <div className="page-visual reveal">
-          <img
-            src={import.meta.env.BASE_URL + 'images/concept-team.webp'}
-            alt="Команда подростков обсуждает проект за ноутбуком — визуальный концепт проектной работы"
-            loading="lazy"
-          />
-        </div>
-        <h2 className="page-subtitle reveal" id="amount-title">
-          Что создают ребята на каждом факультете
-        </h2>
-        <ul className="price-list">
-          {faculties.map((f) => (
-            <li key={f.id} className="reveal">
-              <span className="faculty-accent" style={{ background: f.accent }} aria-hidden="true" />
-              <strong>{f.title}</strong>
-              <span className="price-age">{f.age}</span>
-              <ul className="price-details">
-                <li>{f.description}</li>
-              </ul>
-            </li>
-          ))}
-        </ul>
-        <p className="page-note reveal">
-          Конкретные ученические кейсы и подтверждённые числа по проектам дополнят этот раздел после
-          согласования публикации с академией — сейчас мы показываем только подтверждённый формат.
-        </p>
-      </section>
-
-      <section className="page-cta container reveal">
-        <div className="page-cta-box on-dark">
-          <h2 className="page-subtitle">Первый проект начинается с первого занятия</h2>
-          <div className="home-cta-actions">
-            <a className="btn btn-lime" href="#/programs">
-              Выбрать программу <ArrowRight />
-            </a>
+    <main className="studio-projects">
+      <section className="project-hero on-dark">
+        <img className="project-hero-photo" src={import.meta.env.BASE_URL + 'images/campaign-projects.webp'} alt="" fetchPriority="high" />
+        <div className="container project-hero-inner">
+          <div className="studio-enter">
+            <p className="page-overtitle studio-label">Проекты</p>
+            <h1>От идеи<br />к <em>делу.</em></h1>
+            <p className="page-text">Напиши игру, собери сайт или создай 3D-сцену. Всё начинается с идеи, которую хочется проверить.</p>
+            <button type="button" className="btn btn-lime" onClick={showDemos}>Попробовать демо <ArrowDown /></button>
           </div>
+        </div>
+        <small className="project-hero-caption">Иллюстрация проектной работы</small>
+      </section>
+
+      <section className="container project-lab" aria-labelledby="example-title" ref={workbenchRef} tabIndex={-1}>
+        <div className="project-lab-heading">
+          <h2 className="page-subtitle" id="example-title">Мастерская проектов</h2>
+          <p>Интерактивные примеры учебных задач.</p>
+        </div>
+        <div className="project-select" role="group" aria-label="Выбрать демонстрацию">
+          {examples.map((example, index) => (
+            <button key={example.href} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
+              <example.icon size={19} aria-hidden="true" />{example.title}
+            </button>
+          ))}
+        </div>
+        <div className="project-feature on-dark" key={title}>
+          <div className="project-feature-copy studio-enter">
+            <h3>{title}</h3>
+            <p>{task}</p>
+            <a href={href} className="studio-text-link">{label} <ArrowUpRight size={18} /></a>
+          </div>
+          <Demo />
+        </div>
+      </section>
+
+      <section className="container page-section">
+        <div className="studio-callout on-dark">
+          <div><h2 className="page-subtitle">У каждой работы есть автор.</h2><p>На защите ребята показывают результат, объясняют решения и отвечают на вопросы.</p></div>
+          <a className="btn btn-lime" href="#/how-it-works">Посмотреть путь ученика <ArrowRight /></a>
         </div>
       </section>
     </main>

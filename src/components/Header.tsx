@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Menu, Phone, Search, X } from 'lucide-react';
 import { contacts } from '../data/programs';
+import { useModal } from '../hooks/useModal';
 import './Header.css';
 
 interface HeaderProps {
@@ -19,29 +20,20 @@ const navItems = [
 export function Header({ path, onOpenSearch }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [menuOpen]);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useModal(menuRef, closeMenu, menuOpen);
 
   const isActive = (route: string) =>
     route === '/programs'
-      ? path === '/programs' || path.startsWith('/program')
+      ? path === '/programs' || path.startsWith('/program/')
       : path === route;
 
   return (
     <header className="header">
       <div className="header-inner container">
         <a className="header-brand" href="#/" aria-label="наит — на главную">
-          <span className="header-logo">наит.</span>
+          <span className="header-logo">наит<span>.</span></span>
           <span className="header-divider" aria-hidden="true" />
           <span className="header-brand-text">
             Новосибирская академия
@@ -76,7 +68,6 @@ export function Header({ path, onOpenSearch }: HeaderProps) {
             <Search size={20} />
           </button>
           <a className="header-phone" href={contacts.phoneHrefs[0]}>
-            <Phone size={15} aria-hidden="true" />
             {contacts.phones[0]}
           </a>
           <button
@@ -85,6 +76,7 @@ export function Header({ path, onOpenSearch }: HeaderProps) {
             onClick={() => setMenuOpen(true)}
             aria-label="Открыть меню"
             aria-expanded={menuOpen}
+            aria-controls={menuOpen ? "mobile-menu" : undefined}
           >
             <Menu size={22} />
           </button>
@@ -92,9 +84,9 @@ export function Header({ path, onOpenSearch }: HeaderProps) {
       </div>
 
       {menuOpen && (
-        <div className="header-mobile" role="dialog" aria-modal="true" aria-label="Меню">
+        <div ref={menuRef} id="mobile-menu" className="header-mobile" role="dialog" aria-modal="true" aria-label="Меню">
           <div className="header-mobile-top">
-            <span className="header-logo">наит.</span>
+            <span className="header-logo">наит<span>.</span></span>
             <button
               type="button"
               className="header-icon-btn"
@@ -115,6 +107,7 @@ export function Header({ path, onOpenSearch }: HeaderProps) {
                     : 'header-mobile-link'
                 }
                 onClick={() => setMenuOpen(false)}
+                aria-current={isActive(item.route) ? "page" : undefined}
               >
                 {item.label}
               </a>

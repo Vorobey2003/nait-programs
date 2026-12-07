@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Clock, Mail, MapPin, Phone, Send, X } from 'lucide-react';
 import { contacts } from '../data/programs';
+import { useModal } from '../hooks/useModal';
 import './ContactModal.css';
 
 interface ContactModalProps {
@@ -10,18 +11,7 @@ interface ContactModalProps {
 export function ContactModal({ onClose }: ContactModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    dialogRef.current?.querySelector<HTMLElement>('a, button')?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [onClose]);
+  useModal(dialogRef, onClose);
 
   return (
     <div className="contact-overlay" role="dialog" aria-modal="true" aria-labelledby="contact-title">

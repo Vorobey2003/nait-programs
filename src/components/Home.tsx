@@ -1,175 +1,73 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Code2, Compass, GraduationCap, Palette, Users } from 'lucide-react';
 import { Hero } from './Hero';
 import { CareerQuizBanner } from './CareerQuizBanner';
-import { useReveal } from '../hooks/useReveal';
 import { contacts, faculties } from '../data/programs';
 import './Home.css';
 
 interface HomeProps {
   onOpenQuiz: () => void;
-  onOpenContact: () => void;
 }
 
-export function Home({ onOpenQuiz, onOpenContact }: HomeProps) {
-  useReveal();
+const directions = {
+  prep: { icon: Compass, title: 'Первые шаги в IT', description: 'Компьютер, логика и первые игры' },
+  tech: { icon: Code2, title: 'Разработка и технологии', description: 'Программирование, игры и нейросети' },
+  graph: { icon: Palette, title: 'Дизайн и 3D', description: 'Графика, анимация и цифровые продукты' },
+};
 
+export function Home({ onOpenQuiz }: HomeProps) {
   return (
     <main>
-      <Hero onOpenQuiz={onOpenQuiz} />
+      <Hero variant="home" onOpenQuiz={onOpenQuiz} />
 
-      <section className="home-section container" aria-labelledby="faculties-title">
-        <div className="home-section-header reveal">
-          <p className="home-overtitle">Направления обучения</p>
-          <h2 className="home-title" id="faculties-title">
-            Три факультета — три возрастных траектории
-          </h2>
+      <section className="container home-directions" aria-labelledby="faculties-title">
+        <div className="home-directions-intro">
+          <h2 className="home-title" id="faculties-title">Направления обучения</h2>
+          <p>Выберите, что хочется попробовать.</p>
+          <a className="home-link" href="#/programs?all=1">Весь каталог <ArrowRight size={17} /></a>
         </div>
-        <ul className="faculty-list">
-          {faculties.map((f) => (
-            <li key={f.id} className="reveal">
-              <a className="faculty-card" href={`#/programs?f=${f.id}`} aria-label={f.title}>
-                <span className="faculty-accent" style={{ background: f.accent }} aria-hidden="true" />
-                <span className="faculty-chip">{f.chip}</span>
-                <span className="faculty-age">{f.age}</span>
-                <span className="faculty-desc">{f.description}</span>
-                <span className="faculty-meta">
-                  {f.duration} · {f.intensity}
-                </span>
-                <span className="faculty-price">{f.priceMonthly}</span>
-                <span className="faculty-link">
-                  Программы факультета <ArrowRight size={16} />
-                </span>
-              </a>
-            </li>
-          ))}
+        <ul className="home-directions-list">
+          {faculties.map((faculty) => {
+            const { icon: Icon, title, description } = directions[faculty.id];
+            return (
+              <li key={faculty.id}>
+                <a className={`home-direction home-direction--${faculty.id}`} href={`#/programs?f=${faculty.id}`}>
+                  <div className="home-direction-icons"><Icon size={31} /><ArrowUpRight size={21} /></div>
+                  <span>{faculty.age}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
-      <section className="practice on-dark" aria-labelledby="practice-title">
-        <div className="practice-inner container">
-          <div className="practice-media reveal">
-            <img
-              src={import.meta.env.BASE_URL + 'images/class-14.webp'}
-              alt="Преподаватель НАИТ помогает ученице за компьютером"
-              loading="lazy"
-            />
+      <section className="container" aria-labelledby="practice-title">
+        <a className="home-practice on-dark" href="#/projects">
+          <img src={import.meta.env.BASE_URL + 'images/campaign-projects.webp'} alt="" loading="lazy" />
+          <div className="home-practice-copy">
+            <p className="home-kicker">Практика и портфолио</p>
+            <h2 className="home-title" id="practice-title">От идеи до своего проекта.</h2>
+            <p>Написать игру, собрать сайт или создать 3D-сцену. Ребята применяют знания в своей работе и учатся объяснять, как она устроена.</p>
           </div>
-          <div className="practice-content reveal">
-            <p className="home-overtitle">Практика, а не лекции</p>
-            <h2 className="home-title" id="practice-title">
-              Каждая программа завершается реальной работой
-            </h2>
-            <p className="practice-text">
-              Ученики делают собственные сайты, игры, приложения и 3D-сцены. Проект и его защита —
-              обязательная часть каждой программы: ребёнок показывает работу и объясняет решения.
-            </p>
-            <ol className="practice-steps">
-              <li>
-                <strong>Задача</strong>
-                <span>Преподаватель формулирует цель и критерии результата.</span>
-              </li>
-              <li>
-                <strong>Работа в команде</strong>
-                <span>Ученики распределяют роли и собирают проект сами.</span>
-              </li>
-              <li>
-                <strong>Защита</strong>
-                <span>Ребёнок показывает работу и объясняет принятые решения.</span>
-              </li>
-            </ol>
-            <a className="btn btn-lime" href="#/projects">
-              Смотреть проектную работу <ArrowRight />
-            </a>
-          </div>
-        </div>
+          <span className="home-practice-button" aria-hidden="true"><ArrowUpRight size={28} /></span>
+        </a>
       </section>
 
-      <section className="home-section container" aria-labelledby="steps-title">
-        <div className="home-section-header reveal">
-          <p className="home-overtitle">Как устроено обучение</p>
-          <h2 className="home-title" id="steps-title">
-            Путь от первого занятия до готового проекта
-          </h2>
-        </div>
-        <ol className="steps-list">
-          <li className="reveal">
-            <span className="step-number">01</span>
-            <h3>Начало</h3>
-            <p>Диагностика интересов и уровня. Подбор программы и группы с учётом возраста и подготовки.</p>
-          </li>
-          <li className="reveal">
-            <span className="step-number">02</span>
-            <h3>Обучение</h3>
-            <p>Темы связаны с проверяемыми навыками. Преподаватель фиксирует результат практической работы.</p>
-          </li>
-          <li className="reveal">
-            <span className="step-number">03</span>
-            <h3>Проект</h3>
-            <p>Ученик применяет знания, показывает работу и объясняет решения. Портфолио растёт каждый год.</p>
-          </li>
-          <li className="reveal">
-            <span className="step-number">04</span>
-            <h3>Следующий шаг</h3>
-            <p>Понятные цели на следующий год, выбор специализации и профессиональные пробы по готовности.</p>
-          </li>
-        </ol>
-        <div className="reveal">
-          <a className="home-link" href="#/how-it-works">
-            Подробнее о модели обучения <ArrowRight size={16} />
-          </a>
-        </div>
+      <section className="container home-benefits" aria-label="Как учатся в НАИТ">
+        <div><Compass /><div><h3>Путь на несколько лет</h3><p>От первых проб к выбранной специализации.</p></div></div>
+        <div><Code2 /><div><h3>Практика</h3><p>Код, дизайн и проекты на занятиях.</p></div></div>
+        <div><Users /><div><h3>Небольшие группы</h3><p>6–12 человек, чтобы преподаватель видел работу каждого.</p></div></div>
+        <div><GraduationCap /><div><h3>Образовательная лицензия</h3><a href={contacts.orgInfo}>Сведения об академии <ArrowUpRight size={14} /></a></div></div>
       </section>
 
-      <section className="facts on-dark" aria-labelledby="facts-title">
-        <div className="facts-inner container">
-          <div className="reveal">
-            <p className="home-overtitle">Проверяемые факты</p>
-            <h2 className="home-title" id="facts-title">
-              Академия с лицензией и реальными адресами
-            </h2>
-          </div>
-          <ul className="facts-list">
-            <li className="reveal">
-              <strong>Лицензия</strong>
-              <span>Образовательная лицензия {contacts.license}</span>
-            </li>
-            <li className="reveal">
-              <strong>Адрес</strong>
-              <span>{contacts.address}, филиалы в районах города</span>
-            </li>
-            <li className="reveal">
-              <strong>Куратор группы</strong>
-              <span>Следит за динамикой обучения и даёт обратную связь родителям</span>
-            </li>
-            <li className="reveal">
-              <strong>Отзывы</strong>
-              <span>
-                Отзывы учеников и родителей —{' '}
-                <a href={contacts.reviews} target="_blank" rel="noreferrer">
-                  на сайте наит.рф
-                </a>
-              </span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="home-cta container" aria-labelledby="cta-title">
-        <div className="home-cta-box on-dark reveal">
-          <h2 className="home-title" id="cta-title">
-            Поможем выбрать программу под интересы и возраст
-          </h2>
-          <p className="home-cta-text">
-            Пройдите короткий тест или позвоните в академию — подберём факультет и группу вместе.
-          </p>
-          <div className="home-cta-actions">
-            <button type="button" className="btn btn-lime" onClick={onOpenQuiz}>
-              Подобрать программу <ArrowRight />
-            </button>
-            <button type="button" className="btn btn-outline-light" onClick={onOpenContact}>
-              Связаться с академией
-            </button>
-          </div>
+      <section className="container home-learning" aria-labelledby="learning-title">
+        <img src={import.meta.env.BASE_URL + 'images/class-14.webp'} alt="Преподаватель помогает ученице за компьютером" loading="lazy" />
+        <div>
+          <p className="home-kicker">Как устроено обучение</p>
+          <h2 className="home-title" id="learning-title">Интеллект, который становится действием.</h2>
+          <p>Первая задача, обратная связь наставника, свой проект. С каждым этапом у ученика больше самостоятельности и работ, которые он может показать.</p>
+          <a className="home-link" href="#/how-it-works">Посмотреть путь ученика <ArrowRight size={17} /></a>
         </div>
       </section>
 

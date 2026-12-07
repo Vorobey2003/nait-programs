@@ -1,7 +1,8 @@
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { TopicId } from '../data/programs';
 import { facultyById, programs, topics } from '../data/programs';
+import { useModal } from '../hooks/useModal';
 import './QuizModal.css';
 
 interface QuizModalProps {
@@ -26,22 +27,11 @@ export function QuizModal({ onClose, onOpenContact }: QuizModalProps) {
     if (interests.length > 0) {
       pool = pool.filter((p) => p.topics.some((t) => interests.includes(t)));
     }
-    if (experience === 'first') pool = pool.filter((p) => p.entry);
+    if (experience !== 'any') pool = pool.filter((p) => p.entry === (experience === 'first'));
     return pool.slice(0, 4);
   }, [age, interests, experience]);
 
-  useEffect(() => {
-    dialogRef.current?.querySelector<HTMLElement>('button')?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [onClose]);
+  useModal(dialogRef, onClose);
 
   const toggleInterest = (id: TopicId) => {
     setInterests((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
@@ -93,6 +83,7 @@ export function QuizModal({ onClose, onOpenContact }: QuizModalProps) {
                     type="button"
                     className={age === a ? 'quiz-option is-active' : 'quiz-option'}
                     onClick={() => setAge(a)}
+                    aria-pressed={age === a}
                   >
                     {a === 'any' ? 'Любой' : `${a} лет`}
                   </button>
@@ -107,7 +98,7 @@ export function QuizModal({ onClose, onOpenContact }: QuizModalProps) {
                   [
                     ['any', 'Не важно'],
                     ['first', 'Пробует впервые'],
-                    ['some', 'Уже пробовал(а)'],
+                    ['some', 'Хочется сложнее'],
                   ] as const
                 ).map(([value, label]) => (
                   <button
@@ -115,6 +106,7 @@ export function QuizModal({ onClose, onOpenContact }: QuizModalProps) {
                     type="button"
                     className={experience === value ? 'quiz-option is-active' : 'quiz-option'}
                     onClick={() => setExperience(value)}
+                    aria-pressed={experience === value}
                   >
                     {label}
                   </button>
@@ -131,7 +123,7 @@ export function QuizModal({ onClose, onOpenContact }: QuizModalProps) {
             <button type="button" className="quiz-back" onClick={() => setStep('form')}>
               <ArrowLeft size={16} /> Изменить ответы
             </button>
-            <h3 className="quiz-title">Ваша подборка</h3>
+            <h3 className="quiz-title" id="quiz-modal-title">Ваша подборка</h3>
             {recommendations.length === 0 ? (
               <div className="quiz-empty">
                 <p>
@@ -145,8 +137,7 @@ export function QuizModal({ onClose, onOpenContact }: QuizModalProps) {
             ) : (
               <>
                 <p className="quiz-subtitle">
-                  Подобрали {recommendations.length} программы по вашим ответам. Подробности — на
-                  страницах направлений.
+                  Подробности о каждом варианте есть на странице программы.
                 </p>
                 <ul className="quiz-results">
                   {recommendations.map((p) => (
@@ -168,7 +159,7 @@ export function QuizModal({ onClose, onOpenContact }: QuizModalProps) {
                   ))}
                 </ul>
                 <div className="quiz-result-actions">
-                  <a className="btn btn-outline-dark" href="#/programs" onClick={onClose}>
+                  <a className="btn btn-outline-dark" href="#/programs?all=1" onClick={onClose}>
                     Смотреть весь каталог
                   </a>
                   <button type="button" className="btn btn-lime" onClick={openContact}>

@@ -23,8 +23,8 @@ export const faculties: Faculty[] = [
     chip: 'Подготовительный',
     age: '7–10 лет',
     description: 'Первые шаги в технологиях: компьютерная грамотность, логика, простые проекты и игры.',
-    duration: '3 года',
-    intensity: '3 ч/нед · 108 ч/год',
+    duration: '1–3 года',
+    intensity: '3 ч/нед',
     groupSize: '6–12 учеников',
     priceMonthly: '6 000 ₽/мес',
     priceYear: null,
@@ -332,4 +332,5 @@ export const contacts = {
   license: 'Л035-01199-54/01083384',
   orgInfo: 'https://наит.рф/svedeniya-ot-obrazovatelnoy-organizatsii/',
   privacy: 'https://наит.рф/privacy-policy/',
+  tuition: 'https://наит.рф/stoimost-obucheniya/',
 };

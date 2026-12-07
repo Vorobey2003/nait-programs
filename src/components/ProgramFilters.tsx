@@ -10,14 +10,14 @@ const icons: Record<FacultyId, typeof Cpu> = {
 };
 
 interface ProgramFiltersProps {
-  active: FacultyId | 'all';
+  active: FacultyId | 'all' | undefined;
   counts: Record<FacultyId | 'all', number>;
   onChange: (next: FacultyId | 'all') => void;
 }
 
 export function ProgramFilters({ active, counts, onChange }: ProgramFiltersProps) {
   return (
-    <div className="filters container reveal" role="group" aria-label="Фильтры по факультетам">
+    <div className="filters container" role="group" aria-label="Фильтры по факультетам">
       <button
         type="button"
         className={active === 'all' ? 'filter-chip is-active' : 'filter-chip'}

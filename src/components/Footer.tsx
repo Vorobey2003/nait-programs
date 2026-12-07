@@ -1,6 +1,8 @@
 import { contacts } from '../data/programs';
 import './Footer.css';
 
+const copyrightYear = new Date().getFullYear();
+
 const docLinks = [
   { label: 'Сведения об организации', href: contacts.orgInfo },
   { label: 'Политика конфиденциальности', href: contacts.privacy },
@@ -56,7 +58,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom container">
-        <span>© {new Date().getFullYear()} наит. Все права защищены.</span>
+        <span>© {copyrightYear} наит. Все права защищены.</span>
         <a href={contacts.site} target="_blank" rel="noreferrer">
           Официальный сайт — наит.рф
         </a>
