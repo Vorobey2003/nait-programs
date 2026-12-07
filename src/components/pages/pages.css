@@ -277,6 +277,17 @@
 /* ---- page cta ---- */
 .page-cta { padding: 64px 0 80px; }
 
+.page-visual {
+  margin-bottom: 32px;
+}
+
+.page-visual img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
 .page-cta-box {
   background: var(--graphite);
   color: var(--white);

@@ -52,6 +52,13 @@ export function HowItWorksPage() {
       </section>
 
       <section className="page-section container" aria-labelledby="parents-title">
+        <div className="page-visual reveal">
+          <img
+            src={import.meta.env.BASE_URL + 'images/concept-study.webp'}
+            alt="Ученик работает за ноутбуком в учебном пространстве — визуальный концепт обучения"
+            loading="lazy"
+          />
+        </div>
         <h2 className="page-subtitle reveal" id="parents-title">
           Что видят родители
         </h2>

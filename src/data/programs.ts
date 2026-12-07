@@ -11,7 +11,6 @@ export interface Faculty {
   duration: string;
   intensity: string;
   groupSize: string;
-  projects: string;
   priceMonthly: string;
   priceYear: string | null;
   accent: string;
@@ -27,7 +26,6 @@ export const faculties: Faculty[] = [
     duration: '3 года',
     intensity: '3 ч/нед · 108 ч/год',
     groupSize: '6–12 учеников',
-    projects: '30+ проектов за курс',
     priceMonthly: '6 000 ₽/мес',
     priceYear: null,
     accent: '#D9F478',
@@ -41,7 +39,6 @@ export const faculties: Faculty[] = [
     duration: '3–5 лет',
     intensity: '4 ч/нед · 135 ч/год',
     groupSize: '6–12 учеников',
-    projects: '50+ проектов за курс',
     priceMonthly: '7 000 ₽/мес',
     priceYear: '6 700 ₽/мес при оплате за год',
     accent: '#3445DB',
@@ -55,7 +52,6 @@ export const faculties: Faculty[] = [
     duration: '3–5 лет',
     intensity: '4 ч/нед · 135 ч/год',
     groupSize: '6–12 учеников',
-    projects: '50+ проектов за курс',
     priceMonthly: '7 000 ₽/мес',
     priceYear: '6 700 ₽/мес при оплате за год',
     accent: '#CED6FF',
@@ -334,11 +330,6 @@ export const contacts = {
   address: 'Новосибирск, Красный проспект, 320/1',
   hours: ['пн–пт 9:00–20:00', 'сб–вс 9:00–18:00'],
   license: 'Л035-01199-54/01083384',
+  orgInfo: 'https://наит.рф/svedeniya-ot-obrazovatelnoy-organizatsii/',
+  privacy: 'https://наит.рф/privacy-policy/',
 };
-
-export const partnerLogos = [
-  { name: 'Сбер', logo: `${base}images/logo-sber.webp` },
-  { name: 'Тинькофф', logo: `${base}images/logo-tinkoff.webp` },
-  { name: 'Яндекс', logo: `${base}images/logo-yandex.webp` },
-  { name: 'Kaspersky', logo: `${base}images/logo-kaspersky.webp` },
-];

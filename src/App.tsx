@@ -8,6 +8,7 @@ import { AdmissionPage } from './components/pages/AdmissionPage';
 import { LifePage } from './components/pages/LifePage';
 import { ProjectsPage } from './components/pages/ProjectsPage';
 import { HowItWorksPage } from './components/pages/HowItWorksPage';
+import { Footer } from './components/Footer';
 import { SearchOverlay } from './components/SearchOverlay';
 import { QuizModal } from './components/QuizModal';
 import { ContactModal } from './components/ContactModal';
@@ -40,7 +41,7 @@ export default function App() {
   }, [hash]);
 
   const programMatch = hash.match(/^#\/program\/([\w-]+)/);
-  const path = programMatch ? programMatch[0] : hash.replace(/#/, '') || '/';
+  const path = programMatch ? programMatch[0] : hash.replace(/^#/, '').replace(/\?.*$/, '') || '/';
 
   let page: React.ReactNode;
   if (programMatch) {
@@ -48,7 +49,7 @@ export default function App() {
   } else {
     switch (path) {
       case '/programs':
-        page = <CatalogPage onOpenQuiz={openQuiz} />;
+        page = <CatalogPage hash={hash} onOpenQuiz={openQuiz} />;
         break;
       case '/about':
         page = <AboutPage />;
@@ -74,6 +75,7 @@ export default function App() {
     <>
       <Header path={path} onOpenSearch={openSearch} />
       {page}
+      <Footer />
       {searchOpen && <SearchOverlay onClose={closeSearch} />}
       {quizOpen && <QuizModal onClose={closeQuiz} onOpenContact={openContact} />}
       {contactOpen && <ContactModal onClose={closeContact} />}

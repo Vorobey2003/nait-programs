@@ -6,25 +6,34 @@ import './ProgramGrid.css';
 interface ProgramGridProps {
   programs: Program[];
   isFiltered: boolean;
+  showAllLink: boolean;
 }
 
-export function ProgramGrid({ programs, isFiltered }: ProgramGridProps) {
+export function ProgramGrid({ programs, isFiltered, showAllLink }: ProgramGridProps) {
   return (
     <section className="grid-section container" aria-labelledby="grid-title">
       <div className="grid-header reveal">
         <h2 className="grid-title" id="grid-title">
-          {isFiltered ? 'Программы факультета' : 'Популярные программы'}
+          {isFiltered ? 'Все программы' : 'Популярные программы'}
         </h2>
-        <a className="grid-all-link" href="#/programs">
-          {isFiltered ? 'Вернуться ко всем программам' : 'Смотреть все программы'}{' '}
-          <ArrowRight size={16} />
-        </a>
+        {showAllLink ? (
+          <a className="grid-all-link" href="#/programs?all=1">
+            Смотреть все программы <ArrowRight size={16} />
+          </a>
+        ) : (
+          <a className="grid-all-link" href="#/programs">
+            Показать популярные <ArrowRight size={16} />
+          </a>
+        )}
       </div>
       {programs.length === 0 ? (
-        <p className="grid-empty">По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</p>
+        <p className="grid-empty">
+          По вашему запросу ничего не найдено. Попробуйте выбрать другой факультет или{' '}
+          <a href="#/programs">смотреть все программы</a>.
+        </p>
       ) : (
         <ul className="grid-list">
-          {(isFiltered ? programs : programs.filter((p) => p.popular)).map((program) => (
+          {programs.map((program) => (
             <li key={program.id} className="reveal">
               <ProgramCard program={program} />
             </li>

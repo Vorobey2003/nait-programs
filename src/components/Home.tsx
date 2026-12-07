@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Hero } from './Hero';
 import { CareerQuizBanner } from './CareerQuizBanner';
 import { useReveal } from '../hooks/useReveal';
-import { contacts, faculties, partnerLogos } from '../data/programs';
+import { contacts, faculties } from '../data/programs';
 import './Home.css';
 
 interface HomeProps {
@@ -27,7 +27,7 @@ export function Home({ onOpenQuiz, onOpenContact }: HomeProps) {
         <ul className="faculty-list">
           {faculties.map((f) => (
             <li key={f.id} className="reveal">
-              <a className="faculty-card" href={`#/programs`} aria-label={f.title}>
+              <a className="faculty-card" href={`#/programs?f=${f.id}`} aria-label={f.title}>
                 <span className="faculty-accent" style={{ background: f.accent }} aria-hidden="true" />
                 <span className="faculty-chip">{f.chip}</span>
                 <span className="faculty-age">{f.age}</span>
@@ -60,8 +60,8 @@ export function Home({ onOpenQuiz, onOpenContact }: HomeProps) {
               Каждая программа завершается реальной работой
             </h2>
             <p className="practice-text">
-              Ученики делают собственные сайты, игры, приложения и 3D-сцены. За курс ребята создают
-              десятки проектов и показывают их на защите.
+              Ученики делают собственные сайты, игры, приложения и 3D-сцены. Проект и его защита —
+              обязательная часть каждой программы: ребёнок показывает работу и объясняет решения.
             </p>
             <ol className="practice-steps">
               <li>
@@ -151,14 +151,6 @@ export function Home({ onOpenQuiz, onOpenContact }: HomeProps) {
               </span>
             </li>
           </ul>
-          <div className="facts-partners reveal">
-            <p>Наши выпускники уже работают в компаниях</p>
-            <div className="facts-logos">
-              {partnerLogos.map((p) => (
-                <img key={p.name} src={p.logo} alt={p.name} loading="lazy" />
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 

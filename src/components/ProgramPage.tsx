@@ -51,15 +51,15 @@ export function ProgramPage({ id, onOpenContact }: ProgramPageProps) {
             <div className="program-meta-item">
               <Clock size={18} aria-hidden="true" />
               <div>
-                <dt>Длительность</dt>
-                <dd>{faculty.duration} · {faculty.intensity}</dd>
+                <dt>Нагрузка</dt>
+                <dd>{faculty.intensity}</dd>
               </div>
             </div>
             <div className="program-meta-item">
               <GraduationCap size={18} aria-hidden="true" />
               <div>
-                <dt>Практика</dt>
-                <dd>{faculty.projects}</dd>
+                <dt>Длительность</dt>
+                <dd>{faculty.duration}</dd>
               </div>
             </div>
             <div className="program-meta-item">

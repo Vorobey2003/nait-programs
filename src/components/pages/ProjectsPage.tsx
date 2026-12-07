@@ -47,15 +47,22 @@ export function ProjectsPage() {
       </section>
 
       <section className="page-section container" aria-labelledby="amount-title">
+        <div className="page-visual reveal">
+          <img
+            src={import.meta.env.BASE_URL + 'images/concept-team.webp'}
+            alt="Команда подростков обсуждает проект за ноутбуком — визуальный концепт проектной работы"
+            loading="lazy"
+          />
+        </div>
         <h2 className="page-subtitle reveal" id="amount-title">
-          Сколько проектов делают ребята
+          Что создают ребята на каждом факультете
         </h2>
         <ul className="price-list">
           {faculties.map((f) => (
             <li key={f.id} className="reveal">
               <span className="faculty-accent" style={{ background: f.accent }} aria-hidden="true" />
               <strong>{f.title}</strong>
-              <span className="price-age">{f.projects}</span>
+              <span className="price-age">{f.age}</span>
               <ul className="price-details">
                 <li>{f.description}</li>
               </ul>
@@ -63,8 +70,8 @@ export function ProjectsPage() {
           ))}
         </ul>
         <p className="page-note reveal">
-          Раздел дополнится живыми примерами ученических работ по мере согласования публикации с
-          академией — сейчас мы показываем только подтверждённые данные о формате.
+          Конкретные ученические кейсы и подтверждённые числа по проектам дополнят этот раздел после
+          согласования публикации с академией — сейчас мы показываем только подтверждённый формат.
         </p>
       </section>
 

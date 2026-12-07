@@ -257,28 +257,6 @@
 .facts-list a { color: var(--lime); }
 .facts-list a:hover { text-decoration: underline; }
 
-.facts-partners p {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-on-dark-secondary);
-  margin-bottom: 20px;
-}
-
-.facts-logos {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  flex-wrap: wrap;
-}
-
-.facts-logos img {
-  height: 36px;
-  width: auto;
-  object-fit: contain;
-  filter: grayscale(1) brightness(10);
-  opacity: 0.85;
-}
-
 /* ---- final cta ---- */
 .home-cta { padding-top: 72px; }
 
@@ -321,6 +299,4 @@
   .facts-list { grid-template-columns: 1fr; }
   .home-cta-box { padding: 32px 24px; }
   .home-cta-actions .btn { width: 100%; justify-content: center; }
-  .facts-logos { gap: 24px; }
-  .facts-logos img { height: 28px; }
 }
