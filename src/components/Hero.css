@@ -7,7 +7,7 @@
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
-.campaign-art, .campaign-photo {
+.campaign-art, .campaign-photo-plane, .campaign-photo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -80,3 +80,67 @@
 @media (max-width: 420px) {
   .campaign-actions .btn { flex: 1 1 100%; justify-content: center; }
 }
+
+
+.campaign--home .campaign-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(13px, 2.1vw, 26px);
+  font-size: clamp(12px, 1.17vw, 16px);
+  font-weight: 720;
+  color: #f1f1f6;
+}
+.campaign--home .campaign-label::before {
+  content: '';
+  flex: 0 0 19px;
+  height: 5px;
+  border-radius: 6px;
+  background: var(--lime);
+  transform: skewX(-35deg);
+}
+.campaign-line {
+  display: block;
+  overflow: clip;
+  padding: 0 .045em .19em 0;
+  margin-bottom: -.19em;
+}
+.campaign-line > span { display: block; transform-origin: bottom left; }
+.campaign-light {
+  position: absolute;
+  inset: 0;
+  opacity: .42;
+  background: radial-gradient(ellipse at 78% 28%, #d9f47853, transparent 48%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .campaign--home .campaign-photo-plane {
+    transform: translate3d(var(--hero-x, 0px), calc(var(--hero-y, 0px) + var(--hero-scroll, 0px) * .44), 0) scale(1.062);
+    animation: campaign-plate 1.12s cubic-bezier(.2,.76,.22,1) both;
+  }
+  .campaign--home .campaign-photo {
+    animation: campaign-focus 1.18s cubic-bezier(.2,.76,.22,1) both;
+  }
+  .campaign--home .campaign-light { animation: campaign-light 1.4s ease-out both; }
+  .campaign--home .campaign-line > span {
+    animation: campaign-type .86s cubic-bezier(.16,1,.3,1) .05s both;
+  }
+  .campaign--home .campaign-line:nth-child(2) > span { animation-delay: .16s; }
+  .campaign--home .campaign-line:nth-child(3) > span { animation-delay: .27s; }
+  .campaign--home .campaign-label,
+  .campaign--home .campaign-description,
+  .campaign--home .campaign-actions,
+  .campaign--home .campaign-facts {
+    animation: campaign-enter .58s var(--ease-out) both;
+  }
+  .campaign--home .campaign-description { animation-delay: .27s; }
+  .campaign--home .campaign-actions { animation-delay: .36s; }
+  .campaign--home .campaign-facts { animation-delay: .45s; }
+}
+@keyframes campaign-type { from { transform: translateY(107%) rotate(2deg); } to { transform: translateY(0) rotate(0); } }
+@keyframes campaign-enter { from { transform: translateY(14px); opacity: .58; } to { transform: translateY(0); opacity: 1; } }
+@keyframes campaign-plate { from { clip-path: polygon(22% 0,100% 0,100% 100%,10% 100%); } to { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); } }
+@keyframes campaign-focus { from { scale: 1.065; opacity: .76; } to { scale: 1; opacity: 1; } }
+@keyframes campaign-light { from { opacity: 0; } 55% { opacity: .7; } to { opacity: .42; } }

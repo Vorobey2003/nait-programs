@@ -81,7 +81,7 @@ export default function App() {
         page = <HowItWorksPage />;
         break;
       default:
-        page = <Home onOpenQuiz={openQuiz} />;
+        page = <Home onOpenQuiz={openQuiz} onOpenContact={openContact} />;
     }
   }
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUp, RotateCcw } from 'lucide-react';
+import './ProjectDemos.css';
 
 export function GameDemo() {
   const [collected, setCollected] = useState(0);

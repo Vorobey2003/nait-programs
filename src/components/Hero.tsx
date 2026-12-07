@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, Layers, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { faculties, programs } from '../data/programs';
+import { useHeroMotion } from '../hooks/useHeroMotion';
 import './Hero.css';
 
 interface HeroProps {
@@ -16,41 +17,45 @@ const facts = [
 
 export function Hero({ variant, onOpenQuiz }: HeroProps) {
   const isHome = variant === 'home';
+  const scene = useHeroMotion(isHome);
   const title: ReactNode = isHome
-    ? <>Учись.<br />Создавай.<br />Меняй мир.</>
+    ? <>
+        <span className="campaign-line"><span>Учись.</span></span>{' '}
+        <span className="campaign-line"><span>Создавай.</span></span>{' '}
+        <span className="campaign-line"><span>Меняй мир<span className="hero-dot">.</span></span></span>
+      </>
     : <>Образовательные<br />программы<br />наит<span className="hero-dot">.</span></>;
 
   return (
-    <section className={`campaign campaign--${variant} on-dark`}>
+    <section className={`campaign campaign--${variant} on-dark`} ref={scene}>
       <div className="campaign-art" aria-hidden="true">
-        <img
-          className="campaign-photo"
-          src={import.meta.env.BASE_URL + `images/campaign-${variant}.webp`}
-          alt=""
-          fetchPriority="high"
-          width="1600"
-          height="900"
-        />
+        <div className="campaign-photo-plane">
+          <img
+            className="campaign-photo"
+            src={import.meta.env.BASE_URL + `images/campaign-${variant}.webp`}
+            alt=""
+            fetchPriority="high"
+            width="1600"
+            height="900"
+          />
+          {isHome && <div className="campaign-light" />}
+        </div>
       </div>
       <div className="container campaign-inner">
         <div className="campaign-copy">
-          {!isHome && <p className="campaign-label">Каталог программ</p>}
+          <p className="campaign-label">{isHome ? 'Академия технологий · Новосибирск' : 'Каталог программ'}</p>
           <h1 className="campaign-title">{title}</h1>
           <p className="campaign-description">
             {isHome
-              ? 'Академия технологий в Новосибирске для ребят 7–17 лет. От первых шагов в программировании, дизайне и 3D до собственных проектов и портфолио.'
+              ? 'Программирование, дизайн и 3D для ребят 7–17 лет. От первых занятий до собственных проектов.'
               : 'Программирование, дизайн и 3D для ребят 7–17 лет. Найдите программу по интересам и уровню подготовки.'}
           </p>
           <div className="campaign-actions">
-            {isHome ? (
-              <a className="btn btn-lime" href="#/programs">Выбрать программу <ArrowRight /></a>
-            ) : (
-              <button className="btn btn-lime" type="button" onClick={onOpenQuiz}>
-                Подобрать программу <ArrowRight />
-              </button>
-            )}
-            <a className="btn btn-outline-light" href={isHome ? '#/about' : '#/how-it-works'}>
-              {isHome ? 'Об академии' : 'Как устроено обучение'}
+            <button className="btn btn-lime" type="button" onClick={onOpenQuiz}>
+              Подобрать программу <ArrowRight />
+            </button>
+            <a className="btn btn-outline-light" href={isHome ? '#/programs?all=1' : '#/how-it-works'}>
+              {isHome ? 'Смотреть каталог' : 'Как устроено обучение'}
             </a>
           </div>
           <ul className="campaign-facts" aria-label="Академия в цифрах">
