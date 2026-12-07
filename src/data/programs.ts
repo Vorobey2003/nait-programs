@@ -12,13 +12,15 @@ export interface Faculty {
   intensity: string;
   groupSize: string;
   priceMonthly: string;
-  priceYear: string | null;
+  monthlyRateWithAnnualPayment: string | null;
+  brandName: 'start' | 'tech' | 'design';
   accent: string;
 }
 
 export const faculties: Faculty[] = [
   {
     id: 'prep',
+    brandName: 'start',
     title: 'Подготовительный факультет',
     chip: 'Подготовительный',
     age: '7–10 лет',
@@ -27,11 +29,12 @@ export const faculties: Faculty[] = [
     intensity: '3 ч/нед',
     groupSize: '6–12 учеников',
     priceMonthly: '6 000 ₽/мес',
-    priceYear: null,
+    monthlyRateWithAnnualPayment: null,
     accent: '#D9F478',
   },
   {
     id: 'tech',
+    brandName: 'tech',
     title: 'Технический факультет',
     chip: 'Технический',
     age: '11–17 лет',
@@ -40,11 +43,12 @@ export const faculties: Faculty[] = [
     intensity: '4 ч/нед · 135 ч/год',
     groupSize: '6–12 учеников',
     priceMonthly: '7 000 ₽/мес',
-    priceYear: '6 700 ₽/мес при оплате за год',
+    monthlyRateWithAnnualPayment: '6 700 ₽/мес',
     accent: '#3445DB',
   },
   {
     id: 'graph',
+    brandName: 'design',
     title: 'Графический факультет',
     chip: 'Графический',
     age: '11–17 лет',
@@ -53,7 +57,7 @@ export const faculties: Faculty[] = [
     intensity: '4 ч/нед · 135 ч/год',
     groupSize: '6–12 учеников',
     priceMonthly: '7 000 ₽/мес',
-    priceYear: '6 700 ₽/мес при оплате за год',
+    monthlyRateWithAnnualPayment: '6 700 ₽/мес',
     accent: '#CED6FF',
   },
 ];

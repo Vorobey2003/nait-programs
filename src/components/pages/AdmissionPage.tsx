@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
-import { contacts, faculties } from '../../data/programs';
+import { contacts } from '../../data/programs';
+import { TuitionSection } from './TuitionSection';
 import './pages.css';
 
 interface AdmissionPageProps {
@@ -81,39 +82,7 @@ export function AdmissionPage({ onOpenQuiz, onOpenContact }: AdmissionPageProps)
         </ol>
       </section>
 
-      <section className="page-section container" aria-labelledby="price-title">
-        <h2 className="page-subtitle" id="price-title">
-          Стоимость
-        </h2>
-        <ul className="price-list">
-          {faculties.map((f) => (
-            <li key={f.id}>
-              <span className="faculty-accent" style={{ background: f.accent }} aria-hidden="true" />
-              <strong>{f.title}</strong>
-              <span className="price-age">{f.age}</span>
-              <ul className="price-details">
-                <li>Обучение: {f.duration}</li>
-                <li>{f.intensity}</li>
-                <li>Группа: {f.groupSize}</li>
-              </ul>
-              <div className="price-values">
-                <span>
-                  Помесячно <b>{f.priceMonthly}</b>
-                </span>
-                {f.priceYear && (
-                  <span>
-                    При оплате за год <b>{f.priceYear}</b>
-                  </span>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="page-note">
-          Скидки для многодетных семей и при оплате периода одним платежом. Точные условия и даты
-          старта групп уточняйте в приёмной комиссии. <a href={contacts.tuition}>Стоимость на сайте академии</a>.
-        </p>
-      </section>
+      <TuitionSection />
 
       <section className="page-section container" aria-labelledby="faq-title">
         <h2 className="page-subtitle" id="faq-title">

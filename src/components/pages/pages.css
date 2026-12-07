@@ -41,21 +41,12 @@
 .admission-contact > a { display: block; font-size: clamp(21px, 3.2vw, 41px); font-weight: 780; letter-spacing: -.045em; }
 .admission-contact > a:hover { color: var(--lime); }
 .admission-contact p { color: var(--text-on-dark-secondary); margin-top: 8px; font-size: 13px; line-height: 1.42; }
-.admission-steps, .price-list, .faq-list { padding: 0; margin: 22px 0 0; list-style: none; }
+.admission-steps, .faq-list { padding: 0; margin: 22px 0 0; list-style: none; }
 .admission-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .admission-steps li { border-top: 1px solid #d2d3cd; padding: 13px 0 0; }
 .admission-number { display: block; font-size: 14px; font-weight: 700; color: var(--cobalt); margin-bottom: 12px; }
 .admission-steps strong { font-size: 18px; letter-spacing: -.025em; }
 .admission-steps p { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
-.price-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.price-list > li { display: flex; flex-direction: column; position: relative; overflow: hidden; padding: 25px 19px 17px; background: white; border: 1px solid #dedfda; border-radius: var(--radius-sm); }
-.faculty-accent { position: absolute; inset: 0 0 auto; height: 5px; }
-.price-list > li > strong { font-size: 19px; line-height: 1.1; letter-spacing: -.03em; }
-.price-age { font-size: 13px; margin-top: 6px; color: var(--text-secondary); }
-.price-details { padding: 0; margin: 12px 0; list-style: none; font-size: 13px; line-height: 1.6; }
-.price-values { display: flex; flex-wrap: wrap; gap: 10px 20px; padding-top: 12px; border-top: 1px solid #dedfda; margin-top: auto; }
-.price-values span { display: grid; gap: 3px; font-size: 12px; }
-.price-values b { font-size: 15px; }
 .faq-list li { border-block-start: 1px solid #d2d3cd; }
 .faq-list summary { cursor: pointer; padding: 15px 0; font-weight: 700; }
 .faq-list p { padding: 0 0 14px; color: var(--text-secondary); line-height: 1.45; }
@@ -66,7 +57,7 @@
   .admission-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
 }
 @media (max-width: 620px) {
-  .editorial-split, .admission-cover .editorial-split, .editorial-intro, .life-head, .price-list { grid-template-columns: minmax(0, 1fr); }
+  .editorial-split, .admission-cover .editorial-split, .editorial-intro, .life-head { grid-template-columns: minmax(0, 1fr); }
   .page-title { font-size: clamp(44px, 11.4vw, 60px); }
   .page-text { margin-top: 14px; }
   .life-head .page-text { margin-top: 0; }
@@ -127,9 +118,6 @@
 .admission-contact { box-shadow: 10px 10px 0 var(--cobalt); }
 .admission-number { display: grid; place-items: center; width: 29px; height: 29px; background: var(--cobalt); color: white; border-radius: 9px; }
 .admission-steps li { border-top: 3px solid var(--cobalt); }
-.price-list > li:nth-child(1) { background: #f4f8e8; }
-.price-list > li:nth-child(2) { background: #eceeff; }
-.price-list > li:nth-child(3) { background: #f2eeff; }
 .faq-list summary:hover { color: var(--cobalt); }
 .faq-list details[open] > p { animation: studio-enter .3s var(--ease-out) both; }
 

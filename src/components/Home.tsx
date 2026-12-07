@@ -11,10 +11,10 @@ interface HomeProps {
   onOpenContact: () => void;
 }
 
-const academyModules = {
-  prep: { name: 'start', copy: 'Освоиться за компьютером, попробовать логику и собрать свою первую игру.' },
-  tech: { name: 'tech', copy: 'Писать код, делать приложения и игры, разбираться в нейросетях.' },
-  graph: { name: 'design', copy: 'Создавать графику, интерфейсы, 3D-сцены и анимацию.' },
+const facultyCaptions = {
+  prep: 'Освоиться за компьютером, попробовать логику и собрать свою первую игру.',
+  tech: 'Писать код, делать приложения и игры, разбираться в нейросетях.',
+  graph: 'Создавать графику, интерфейсы, 3D-сцены и анимацию.',
 } as const;
 
 interface ModuleCardProps {
@@ -77,9 +77,9 @@ export function Home({ onOpenQuiz, onOpenContact }: HomeProps) {
             {faculties.map((faculty) => (
               <ModuleCard
                 key={faculty.id}
-                name={academyModules[faculty.id].name}
+                name={faculty.brandName}
                 title={faculty.title}
-                description={academyModules[faculty.id].copy}
+                description={facultyCaptions[faculty.id]}
                 meta={faculty.age}
                 href={`#/programs?f=${faculty.id}`}
               />

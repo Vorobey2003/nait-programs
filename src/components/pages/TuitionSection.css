@@ -1,0 +1,217 @@
+.tuition-panel {
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  color: white;
+  background: #17181d;
+  border-radius: var(--radius-xl);
+  padding: clamp(18px, 3.25vw, 48px);
+}
+.tuition-panel::before {
+  content: '';
+  position: absolute;
+  inset: -62% -65px -53% 65%;
+  z-index: -1;
+  border-left: 1px solid #8592ff46;
+  background: linear-gradient(110deg, #3c4ad63f, #18191d00 69%);
+  border-radius: 48px;
+  transform: skewX(-29deg);
+}
+.tuition-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: clamp(20px, 2.9vw, 40px);
+}
+.tuition-heading h2 { font-size: clamp(35px, 4.65vw, 68px); }
+.tuition-heading h2 span { color: var(--lime); }
+.tuition-heading p { margin-top: 11px; max-width: 51ch; color: #e2e4ee; font-size: 15px; line-height: 1.45; }
+.tuition-switch {
+  --switch-pad: 4px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 245px);
+  padding: var(--switch-pad);
+  border: 1px solid #e6e8fa52;
+  border-radius: 13px;
+  background: #1b1e2d;
+}
+.tuition-switch::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--switch-pad) 50% var(--switch-pad) var(--switch-pad);
+  border-radius: 9px;
+  background: var(--lime);
+  transition: translate .47s cubic-bezier(.2,.78,.16,1);
+}
+.tuition-switch[data-billing="annual"]::before { translate: 100% 0; }
+.tuition-switch > button {
+  min-height: 42px;
+  border-radius: 9px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 710;
+  padding-inline: 7px;
+  transition: color .23s ease;
+}
+.tuition-switch button[aria-pressed="true"] { color: #17181d; }
+.tuition-switch button:not([aria-pressed="true"]):hover { color: var(--lime); }
+
+.tuition-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.1vw, 16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tuition-card {
+  --card-paper: var(--lime);
+  --card-ink: #18191d;
+  --card-subtle: #323a22;
+  --card-stroke: #222a2547;
+  --card-shape: #26301021;
+  --card-focus: #2436b8;
+  --card-button: #18191d;
+  --card-button-ink: #fff;
+  --price-delay: 0ms;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(15px, 2.1vw, 29px);
+  border-radius: var(--radius-md);
+  overflow: clip;
+  color: var(--card-ink);
+  background: var(--card-paper);
+}
+.tuition-card--tech {
+  --card-paper: #3340d8;
+  --card-ink: #fff;
+  --card-subtle: #f2f2ff;
+  --card-stroke: #ffffff62;
+  --card-shape: #fff3;
+  --card-focus: var(--lime);
+  --card-button: var(--lime);
+  --card-button-ink: #17181d;
+  --price-delay: 40ms;
+}
+.tuition-card--graph {
+  --card-paper: var(--periwinkle);
+  --card-subtle: #343555;
+  --card-shape: #3b46ba28;
+  --price-delay: 80ms;
+}
+.tuition-card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: clamp(7px, 2vw, 27px);
+  right: -64px;
+  width: 195px;
+  aspect-ratio: 1;
+  transform: rotate(33deg);
+  border: 1px solid var(--card-shape);
+  border-radius: 29%;
+  box-shadow: inset 0 0 0 14px var(--card-paper), inset 0 0 0 15px var(--card-shape), 0 0 0 14px var(--card-paper), 0 0 0 15px var(--card-shape);
+  transition: transform .55s var(--ease-out);
+}
+.tuition-card:is(:hover, :focus-within)::after { transform: translateX(-17px) rotate(40deg); }
+.tuition-card-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px; }
+.tuition-brand { display: inline-flex; align-items: baseline; gap: 6px; font-size: clamp(18px, 1.9vw, 27px); line-height: 1; font-weight: 810; letter-spacing: -.055em; }
+.tuition-brand b { font-weight: 860; }
+.tuition-age { border: 1px solid var(--card-stroke); border-radius: var(--radius-pill); padding: 5px 8px; font-size: 12px; line-height: 1; color: var(--card-subtle); font-weight: 690; }
+.tuition-card h3 {
+  font-size: clamp(18px, 2.12vw, 29px);
+  font-weight: 825;
+  letter-spacing: -.048em;
+  line-height: 1.03;
+  min-height: 2.06em;
+  margin-top: 16px;
+  margin-bottom: 12px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.tuition-meta { padding: 0; margin: 0 0 19px; list-style: none; display: grid; gap: 7px; }
+.tuition-meta li { display: flex; align-items: center; gap: 8px; color: var(--card-subtle); font-size: 13px; font-weight: 590; }
+.tuition-meta svg { width: 15px; height: 15px; flex: 0 0 15px; stroke-width: 1.8; }
+.tuition-offer {
+  border-top: 1px dashed var(--card-stroke);
+  padding-top: 13px;
+  margin-top: auto;
+}
+.tuition-rate-label { font-weight: 710; font-size: 13px; color: var(--card-subtle); }
+.tuition-rate { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+.tuition-rate strong { font-size: clamp(38px, 4vw, 64px); font-weight: 850; line-height: 1; letter-spacing: -.075em; white-space: nowrap; }
+.tuition-rate span { font-size: clamp(13px, 1.21vw, 17px); font-weight: 700; color: var(--card-subtle); }
+.tuition-alternative { min-height: 2.7em; color: var(--card-subtle); font-size: 12px; line-height: 1.35; }
+.tuition-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-top: 9px;
+  padding: 8px 11px;
+  border: 1px solid var(--card-stroke);
+  border-radius: 9px;
+  color: var(--card-ink);
+  font-size: 13px;
+  font-weight: 730;
+  line-height: 1.2;
+  transition: color .23s ease, background .23s ease, border-color .23s ease;
+}
+.tuition-link svg { width: 16px; height: 16px; flex: 0 0 16px; transition: transform .23s var(--ease-out); }
+.tuition-link:is(:hover, :focus-visible) { background: var(--card-button); color: var(--card-button-ink); border-color: var(--card-button); }
+.tuition-link:hover svg { transform: translate(2px,-2px); }
+.tuition-panel .tuition-link:focus-visible { outline-color: var(--card-focus); }
+
+.tuition-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 13px 25px;
+  margin-top: 18px;
+  color: #dedfe8;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.tuition-foot p { max-width: 71ch; }
+.tuition-foot a { display: inline-flex; align-items: center; gap: 6px; font-weight: 690; text-decoration: underline; text-underline-offset: 3px; }
+.tuition-foot a:hover { color: var(--lime); }
+.tuition-foot a svg { flex-shrink: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tuition-rate { animation: tuition-rate-in .43s cubic-bezier(.18,.82,.22,1) var(--price-delay) both; }
+  @supports (animation-timeline: view()) {
+    .tuition-card { animation: tuition-card-in linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .tuition-card--tech { animation-range: entry 5% entry 95%; }
+    .tuition-card--graph { animation-range: entry 10% entry 100%; }
+  }
+}
+@keyframes tuition-rate-in { from { opacity: .45; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tuition-card-in { from { transform: translateY(22px); } to { transform: translateY(0); } }
+
+@media (max-width: 770px) {
+  .tuition-grid { grid-template-columns: 1fr; }
+  .tuition-card h3 { min-height: auto; }
+  .tuition-meta { display: flex; flex-wrap: wrap; gap: 7px 12px; margin-bottom: 15px; }
+  .tuition-rate strong { font-size: 49px; }
+  .tuition-heading { align-items: start; flex-direction: column; }
+  .tuition-alternative { min-height: auto; }
+  .tuition-foot { gap: 11px; }
+}
+@media (max-width: 420px) {
+  .tuition-panel { border-radius: 21px; padding: 14px; }
+  .tuition-card { border-radius: 15px; }
+  .tuition-heading h2 { font-size: clamp(33px, 9vw, 39px); }
+  .tuition-heading p { font-size: 14px; }
+  .tuition-switch { width: 100%; }
+}
