@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { facultyById, programs, topicById } from '../data/programs';
+import { facultyById, facultyHref, programs, topicById } from '../data/programs';
 import { programCover, programNotes } from '../data/programPresentation';
 import './ProgramPage.css';
 
@@ -33,7 +33,7 @@ export function ProgramPage({ id, onOpenContact }: ProgramPageProps) {
             <a className="program-back" href={`#/programs?f=${faculty.id}`}>
               <ArrowLeft size={16} /> Каталог программ
             </a>
-            <p className="program-eyebrow studio-label">{faculty.title} · {faculty.age}</p>
+            <p className="program-eyebrow studio-label"><a href={facultyHref(faculty)}>{faculty.title}</a> · {faculty.age}</p>
             <h1 className="program-title">{program.title}</h1>
             <p className="program-description">{program.description}</p>
             <button type="button" className="btn btn-lime" onClick={onOpenContact}>Узнать о наборе <ArrowRight /></button>

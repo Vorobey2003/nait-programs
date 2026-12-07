@@ -19,9 +19,6 @@
 .editorial-end .page-subtitle { font-size: clamp(25px, 3vw, 39px); }
 .editorial-end p { margin: 9px 0 0; }
 
-.teacher-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 13px; margin: 24px 0 0; padding: 0; list-style: none; }
-.teacher-list img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: var(--radius-sm); background: #e9e9ec; }
-.teacher-list h3 { font-size: 16px; margin-top: 9px; letter-spacing: -.02em; }
 
 .life-head { display: grid; grid-template-columns: 1fr .65fr; gap: 24px; align-items: end; padding-bottom: 29px; }
 .life-gallery { display: grid; grid-template-columns: 1.2fr .8fr .8fr; grid-template-rows: repeat(2, minmax(130px, 17vw)); gap: 12px; }
@@ -53,7 +50,6 @@
 .page-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 19px; }
 
 @media (max-width: 850px) {
-  .teacher-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .admission-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
 }
 @media (max-width: 620px) {
@@ -91,8 +87,6 @@
 .about-cover .about-photo img:first-child { grid-area: 1 / 1 / 6 / 12; aspect-ratio: 1.13; }
 .about-cover .about-photo img:last-child { grid-area: 4 / 7 / 6 / 13; width: 100%; aspect-ratio: 1.45; border: 5px solid #212a84; border-radius: var(--radius-sm); transform: translateY(10%); }
 .about-intro { padding-block: clamp(45px,6vw,90px) 10px; }
-.teacher-list li { border-bottom: 2px solid #16182128; padding-bottom: 12px; }
-.teacher-list img { object-fit: contain; background: #e8e9f4; }
 
 .life-cover { isolation: isolate; background: #17181b; color: white; position: relative; overflow: clip; padding-bottom: clamp(24px,3.2vw,45px); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 .life-cover::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 52%; background: var(--cobalt); transform: skewX(-28deg) translateX(25%); }

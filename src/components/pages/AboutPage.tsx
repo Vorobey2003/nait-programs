@@ -1,5 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { contacts, teachers } from '../../data/programs';
+import { contacts } from '../../data/programs';
+import { teachers } from '../../data/teachers';
+import { TeacherCards } from './TeachersPage';
 import './pages.css';
 
 export function AboutPage() {
@@ -32,15 +34,11 @@ export function AboutPage() {
       </section>
 
       <section className="page-section container" aria-labelledby="teachers-title">
-        <h2 className="page-subtitle" id="teachers-title">Преподаватели</h2>
-        <ul className="teacher-list">
-          {teachers.map((teacher) => (
-            <li key={teacher.name}>
-              <img src={teacher.photo} alt="" loading="lazy" />
-              <h3>{teacher.name}</h3>
-            </li>
-          ))}
-        </ul>
+        <div className="team-list-head">
+          <h2 className="page-subtitle" id="teachers-title">Преподаватели</h2>
+          <a className="home-link" href="#/teachers">Все {teachers.length} преподавателей <ArrowUpRight size={17} /></a>
+        </div>
+        <TeacherCards people={teachers.slice(0, 4)} />
       </section>
 
       <section className="container editorial-end">

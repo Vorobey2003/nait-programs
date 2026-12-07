@@ -25,6 +25,7 @@ export function Footer() {
         <nav className="footer-nav" aria-label="Навигация в подвале">
           <span className="footer-label">Сайт</span>
           <a href="#/about">Об академии</a>
+          <a href="#/teachers">Преподаватели</a>
           <a href="#/programs">Программы</a>
           <a href="#/admission">Поступление</a>
           <a href="#/life">Студенческая жизнь</a>

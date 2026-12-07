@@ -1,8 +1,9 @@
+import { ArrowUpRight } from 'lucide-react';
 import { Hero } from './Hero';
 import { ProgramFilters } from './ProgramFilters';
 import { ProgramGrid } from './ProgramGrid';
 import { CareerQuizBanner } from './CareerQuizBanner';
-import { faculties, programs } from '../data/programs';
+import { faculties, facultyHref, programs } from '../data/programs';
 import type { FacultyId } from '../data/programs';
 
 interface CatalogPageProps {
@@ -35,6 +36,10 @@ export function CatalogPage({ hash, onOpenQuiz }: CatalogPageProps) {
     <main>
       <Hero variant="catalog" onOpenQuiz={onOpenQuiz} />
       <ProgramFilters active={active} counts={counts} onChange={onChange} />
+      {faculty && <div className="container"><div className="catalog-faculty-teaser">
+        <p>Учебный план, условия и примеры работ факультета</p>
+        <a className="home-link" href={facultyHref(faculty)}>О факультете <ArrowUpRight size={17} /></a>
+      </div></div>}
       <ProgramGrid
         programs={visible}
         title={faculty?.title ?? (active === 'all' ? 'Все программы' : <>Избранные<br />программы</>)}

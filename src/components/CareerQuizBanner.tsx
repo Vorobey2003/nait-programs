@@ -21,7 +21,7 @@ export function CareerQuizBanner({ onOpenQuiz }: CareerQuizBannerProps) {
             Не знаете, какая программа подойдёт?
           </h2>
           <p className="banner-description">
-            Ответьте на три вопроса об интересах, возрасте и опыте ученика.
+            Ответьте на четыре вопроса о возрасте, интересах, опыте и цели. Покажем, какие программы подходят и почему.
           </p>
         </div>
         <button type="button" className="btn btn-lime banner-button" onClick={onOpenQuiz}>

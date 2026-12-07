@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Hero } from './Hero';
 import { AcademyJourney } from './AcademyJourney';
 import { GameDemo } from './pages/ProjectDemos';
-import { contacts, faculties } from '../data/programs';
+import { contacts, faculties, facultyHref } from '../data/programs';
 import './Home.css';
 
 interface HomeProps {
@@ -81,7 +81,7 @@ export function Home({ onOpenQuiz, onOpenContact }: HomeProps) {
                 title={faculty.title}
                 description={facultyCaptions[faculty.id]}
                 meta={faculty.age}
-                href={`#/programs?f=${faculty.id}`}
+                href={facultyHref(faculty)}
               />
             ))}
             <ModuleCard
@@ -129,7 +129,7 @@ export function Home({ onOpenQuiz, onOpenContact }: HomeProps) {
           <p>Как проходят занятия, где смотреть результаты и с кем обсудить первый шаг.</p>
         </div>
         <div className="academy-parent-grid">
-          <article className="academy-rise"><Users aria-hidden="true" /><h3>Небольшие группы</h3><p>6–12 учеников. Преподаватель видит, как ребёнок решает задачу и где нужна помощь.</p></article>
+          <article className="academy-rise"><Users aria-hidden="true" /><h3>Небольшие группы</h3><p>6–12 учеников. Преподаватель видит, как ребёнок решает задачу и где нужна помощь.</p><a className="home-link" href="#/teachers">Познакомиться с командой <ArrowUpRight size={16} /></a></article>
           <article className="academy-rise"><FolderCheck aria-hidden="true" /><h3>Результат в работах</h3><p>Можно посмотреть, что ребёнок сделал, и попросить его рассказать, как это устроено.</p></article>
           <article className="academy-rise"><Clock3 aria-hidden="true" /><h3>Понятные условия</h3><p>Возраст, формат, стоимость и порядок записи собраны на странице поступления.</p><a className="home-link" href="#/admission">Условия поступления <ArrowUpRight size={16} /></a></article>
           <article className="academy-rise"><BookOpen aria-hidden="true" /><h3>Лицензия</h3><p>НАИТ работает по образовательной лицензии.</p><a className="home-link" href={contacts.orgInfo}>Сведения об академии <ArrowUpRight size={16} /></a></article>
@@ -140,7 +140,7 @@ export function Home({ onOpenQuiz, onOpenContact }: HomeProps) {
         <div className="academy-contact on-dark">
           <div className="academy-contact-copy">
             <h2 className="home-title" id="academy-contact-title">С чего начнёт ваш ребёнок?</h2>
-            <p>Ответьте на три вопроса и посмотрите подходящие программы. Если хотите обсудить расписание и группу, свяжитесь с приёмной комиссией.</p>
+            <p>Ответьте на четыре вопроса и посмотрите, какие программы подходят и почему. Если хотите обсудить расписание и группу, свяжитесь с приёмной комиссией.</p>
             <div className="academy-actions">
               <button className="btn btn-lime" type="button" onClick={onOpenQuiz}>Подобрать программу <ArrowRight /></button>
               <button className="btn btn-outline-light" type="button" onClick={onOpenContact}>Связаться с академией</button>

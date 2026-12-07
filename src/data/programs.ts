@@ -62,11 +62,13 @@ export const faculties: Faculty[] = [
   },
 ];
 
+export const facultyHref = ({ brandName }: Pick<Faculty, 'brandName'>) => `#/faculty/${brandName}`;
+
 export const facultyById: Record<FacultyId, Faculty> = Object.fromEntries(
   faculties.map((f) => [f.id, f]),
 ) as Record<FacultyId, Faculty>;
 
-export type TopicId = 'code' | 'apps' | 'games' | 'web' | 'ai' | 'sec' | 'design' | '3d' | 'video';
+export type TopicId = 'computer' | 'code' | 'apps' | 'games' | 'web' | 'ai' | 'sec' | 'design' | '3d' | 'video';
 
 export interface Topic {
   id: TopicId;
@@ -74,6 +76,7 @@ export interface Topic {
 }
 
 export const topics: Topic[] = [
+  { id: 'computer', title: 'Уверенная работа за компьютером' },
   { id: 'code', title: 'Программирование' },
   { id: 'apps', title: 'Приложения' },
   { id: 'games', title: 'Игры' },
@@ -105,7 +108,7 @@ export const programs: Program[] = [
     id: 'prep-basics',
     title: 'Основы компьютерной грамотности',
     faculty: 'prep',
-    topics: ['apps', 'web'],
+    topics: ['computer'],
     entry: true,
     description: 'Работа с текстами, графикой и безопасным интернетом. Первые осмысленные проекты.',
     image: `${base}images/class-1.webp`,
@@ -135,7 +138,7 @@ export const programs: Program[] = [
     id: 'prep-code',
     title: 'Основы программирования',
     faculty: 'prep',
-    topics: ['code'],
+    topics: ['code', 'games'],
     entry: true,
     description: 'Введение в программирование и логическое мышление через практику.',
     image: `${base}images/class-10.webp`,
@@ -280,45 +283,6 @@ export const programs: Program[] = [
     description: 'Создание и редактирование видеоматериалов в Adobe Premiere Pro.',
     image: `${base}images/class-15.webp`,
     popular: false,
-  },
-];
-
-export interface Teacher {
-  name: string;
-  quote: string;
-  photo: string;
-}
-
-export const teachers: Teacher[] = [
-  {
-    name: 'Антон Старков',
-    quote: 'Освоить можно любой навык, главное — приложить достаточно усилий!',
-    photo: `${base}images/teacher-starkov.webp`,
-  },
-  {
-    name: 'Евгений Петроченко',
-    quote: 'Вдохновляю на изучение, открываю двери в IT!',
-    photo: `${base}images/teacher-petrochenko.webp`,
-  },
-  {
-    name: 'Виктория Лабузова',
-    quote: 'Строим будущее с каждым кодом!',
-    photo: `${base}images/teacher-labuzova.webp`,
-  },
-  {
-    name: 'Пётр Кривенький',
-    quote: 'IT — это творчество, вдохновение и бесконечные возможности!',
-    photo: `${base}images/teacher-krivenkiy.webp`,
-  },
-  {
-    name: 'Никита Куликов',
-    quote: 'Вопросы есть, ответы тоже найдутся!',
-    photo: `${base}images/teacher-kulikov.webp`,
-  },
-  {
-    name: 'Вадим Астафуров',
-    quote: 'IT — это творчество, свобода и безграничные возможности!',
-    photo: `${base}images/teacher-astafurov.webp`,
   },
 ];
 

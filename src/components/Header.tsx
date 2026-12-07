@@ -26,8 +26,8 @@ export function Header({ path, onOpenSearch }: HeaderProps) {
 
   const isActive = (route: string) =>
     route === '/programs'
-      ? path === '/programs' || path.startsWith('/program/')
-      : path === route;
+      ? path === '/programs' || path.startsWith('/program/') || path.startsWith('/faculty/')
+      : path === route || (route === '/about' && (path === '/teachers' || path.startsWith('/teacher/')));
 
   return (
     <header className="header">

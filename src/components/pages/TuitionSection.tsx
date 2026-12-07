@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Clock3, Hourglass, Users } from 'lucide-react';
-import { contacts, faculties } from '../../data/programs';
+import { contacts, faculties, facultyHref } from '../../data/programs';
 import type { Faculty } from '../../data/programs';
 import './TuitionSection.css';
 
@@ -40,10 +40,10 @@ function TuitionCard({ faculty, billing }: { faculty: Faculty; billing: Billing 
       </div>
       <a
         className="tuition-link"
-        href={`#/programs?f=${faculty.id}`}
-        aria-label={`Программы факультета ${faculty.brandName}`}
+        href={facultyHref(faculty)}
+        aria-label={`О факультете ${faculty.brandName}`}
       >
-        Программы факультета <ArrowUpRight aria-hidden="true" />
+        О факультете и программах <ArrowUpRight aria-hidden="true" />
       </a>
     </li>
   );
