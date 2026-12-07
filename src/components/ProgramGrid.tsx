@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import type { Program } from '../data/programs';
-import { categoryById } from '../data/programs';
+import { facultyById } from '../data/programs';
 import './ProgramGrid.css';
 
 interface ProgramGridProps {
@@ -13,17 +13,18 @@ export function ProgramGrid({ programs, isFiltered }: ProgramGridProps) {
     <section className="grid-section container" aria-labelledby="grid-title">
       <div className="grid-header reveal">
         <h2 className="grid-title" id="grid-title">
-          {isFiltered ? 'Программы' : 'Популярные программы'}
+          {isFiltered ? 'Программы факультета' : 'Популярные программы'}
         </h2>
         <a className="grid-all-link" href="#/programs">
-          Смотреть все программы <ArrowRight size={16} />
+          {isFiltered ? 'Вернуться ко всем программам' : 'Смотреть все программы'}{' '}
+          <ArrowRight size={16} />
         </a>
       </div>
       {programs.length === 0 ? (
         <p className="grid-empty">По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</p>
       ) : (
         <ul className="grid-list">
-          {programs.map((program) => (
+          {(isFiltered ? programs : programs.filter((p) => p.popular)).map((program) => (
             <li key={program.id} className="reveal">
               <ProgramCard program={program} />
             </li>
@@ -35,20 +36,16 @@ export function ProgramGrid({ programs, isFiltered }: ProgramGridProps) {
 }
 
 function ProgramCard({ program }: { program: Program }) {
-  const category = categoryById[program.category];
+  const faculty = facultyById[program.faculty];
   return (
     <article className="card">
       <a className="card-link" href={`#/program/${program.id}`} aria-label={program.title}>
         <img className="card-image" src={program.image} alt="" loading="lazy" />
         <div className="card-overlay" aria-hidden="true" />
-        <div
-          className="card-accent"
-          aria-hidden="true"
-          style={{ background: category.accent }}
-        />
+        <div className="card-accent" aria-hidden="true" style={{ background: faculty.accent }} />
         <div className="card-chips">
-          <span className="card-chip card-chip-category">{category.title}</span>
-          <span className="card-chip card-chip-format">{program.format}</span>
+          <span className="card-chip card-chip-category">{faculty.chip}</span>
+          <span className="card-chip card-chip-format">{faculty.age}</span>
         </div>
         <div className="card-body">
           <h3 className="card-title">{program.title}</h3>

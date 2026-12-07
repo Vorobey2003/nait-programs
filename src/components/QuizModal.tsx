@@ -1,33 +1,34 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
-import type { CategoryId, ProgramFormat, ProgramLevel } from '../data/programs';
-import { categories, categoryById, programs } from '../data/programs';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { TopicId } from '../data/programs';
+import { facultyById, programs, topics } from '../data/programs';
 import './QuizModal.css';
 
 interface QuizModalProps {
   onClose: () => void;
+  onOpenContact: () => void;
 }
 
-type Step = 'form' | 'results';
+type Age = '7–10' | '11–17' | 'any';
+type Experience = 'first' | 'some' | 'any';
 
-export function QuizModal({ onClose }: QuizModalProps) {
-  const [step, setStep] = useState<Step>('form');
-  const [interests, setInterests] = useState<CategoryId[]>([]);
-  const [format, setFormat] = useState<ProgramFormat | 'any'>('any');
-  const [level, setLevel] = useState<ProgramLevel | 'any'>('any');
+export function QuizModal({ onClose, onOpenContact }: QuizModalProps) {
+  const [step, setStep] = useState<'form' | 'results'>('form');
+  const [interests, setInterests] = useState<TopicId[]>([]);
+  const [age, setAge] = useState<Age>('any');
+  const [experience, setExperience] = useState<Experience>('any');
   const dialogRef = useRef<HTMLDivElement>(null);
 
   const recommendations = useMemo(() => {
-    const pool = interests.length > 0 ? interests : categories.map((c) => c.id);
-    const matches = programs.filter(
-      (p) =>
-        pool.includes(p.category) &&
-        (format === 'any' || p.format === format) &&
-        (level === 'any' || p.level === level),
-    );
-    if (matches.length > 0) return matches.slice(0, 3);
-    return programs.filter((p) => pool.includes(p.category)).slice(0, 3);
-  }, [interests, format, level]);
+    let pool = programs;
+    if (age === '7–10') pool = pool.filter((p) => p.faculty === 'prep');
+    if (age === '11–17') pool = pool.filter((p) => p.faculty === 'tech' || p.faculty === 'graph');
+    if (interests.length > 0) {
+      pool = pool.filter((p) => p.topics.some((t) => interests.includes(t)));
+    }
+    if (experience === 'first') pool = pool.filter((p) => p.entry);
+    return pool.slice(0, 4);
+  }, [age, interests, experience]);
 
   useEffect(() => {
     dialogRef.current?.querySelector<HTMLElement>('button')?.focus();
@@ -42,10 +43,13 @@ export function QuizModal({ onClose }: QuizModalProps) {
     };
   }, [onClose]);
 
-  const toggleInterest = (id: CategoryId) => {
-    setInterests((prev) =>
-      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id],
-    );
+  const toggleInterest = (id: TopicId) => {
+    setInterests((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
+  };
+
+  const openContact = () => {
+    onClose();
+    onOpenContact();
   };
 
   return (
@@ -64,49 +68,55 @@ export function QuizModal({ onClose }: QuizModalProps) {
             <p className="quiz-subtitle">Ответьте на три вопроса — покажем подходящие направления.</p>
 
             <div className="quiz-group">
-              <p className="quiz-label">Что вам интересно?</p>
+              <p className="quiz-label">Что интересно ученику?</p>
               <div className="quiz-options">
-                {categories.map((c) => (
+                {topics.map((topic) => (
                   <button
-                    key={c.id}
+                    key={topic.id}
                     type="button"
-                    className={interests.includes(c.id) ? 'quiz-option is-active' : 'quiz-option'}
-                    onClick={() => toggleInterest(c.id)}
-                    aria-pressed={interests.includes(c.id)}
+                    className={interests.includes(topic.id) ? 'quiz-option is-active' : 'quiz-option'}
+                    onClick={() => toggleInterest(topic.id)}
+                    aria-pressed={interests.includes(topic.id)}
                   >
-                    {c.title}
+                    {topic.title}
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="quiz-group">
-              <p className="quiz-label">Формат обучения</p>
+              <p className="quiz-label">Возраст ученика</p>
               <div className="quiz-options">
-                {(['any', 'Очно', 'Онлайн', 'Смешанный'] as const).map((f) => (
+                {(['any', '7–10', '11–17'] as const).map((a) => (
                   <button
-                    key={f}
+                    key={a}
                     type="button"
-                    className={format === f ? 'quiz-option is-active' : 'quiz-option'}
-                    onClick={() => setFormat(f)}
+                    className={age === a ? 'quiz-option is-active' : 'quiz-option'}
+                    onClick={() => setAge(a)}
                   >
-                    {f === 'any' ? 'Любой' : f}
+                    {a === 'any' ? 'Любой' : `${a} лет`}
                   </button>
                 ))}
               </div>
             </div>
 
             <div className="quiz-group">
-              <p className="quiz-label">Уровень подготовки</p>
+              <p className="quiz-label">Есть ли опыт в IT?</p>
               <div className="quiz-options">
-                {(['any', 'Начальный', 'Средний', 'Продвинутый'] as const).map((l) => (
+                {(
+                  [
+                    ['any', 'Не важно'],
+                    ['first', 'Пробует впервые'],
+                    ['some', 'Уже пробовал(а)'],
+                  ] as const
+                ).map(([value, label]) => (
                   <button
-                    key={l}
+                    key={value}
                     type="button"
-                    className={level === l ? 'quiz-option is-active' : 'quiz-option'}
-                    onClick={() => setLevel(l)}
+                    className={experience === value ? 'quiz-option is-active' : 'quiz-option'}
+                    onClick={() => setExperience(value)}
                   >
-                    {l === 'any' ? 'Любой' : l}
+                    {label}
                   </button>
                 ))}
               </div>
@@ -122,30 +132,51 @@ export function QuizModal({ onClose }: QuizModalProps) {
               <ArrowLeft size={16} /> Изменить ответы
             </button>
             <h3 className="quiz-title">Ваша подборка</h3>
-            <p className="quiz-subtitle">
-              Подобрали {recommendations.length} подходящих программы. Подробности — на страницах
-              направлений.
-            </p>
-            <ul className="quiz-results">
-              {recommendations.map((p) => (
-                <li key={p.id}>
-                  <a className="quiz-result" href={`#/program/${p.id}`} onClick={onClose}>
-                    <img src={p.image} alt="" loading="lazy" />
-                    <span className="quiz-result-info">
-                      <span className="quiz-result-chip">{categoryById[p.category].title}</span>
-                      <span className="quiz-result-title">{p.title}</span>
-                      <span className="quiz-result-meta">
-                        {p.format} · {p.duration} · {p.level}
-                      </span>
-                    </span>
-                    <ArrowRight size={18} aria-hidden="true" />
+            {recommendations.length === 0 ? (
+              <div className="quiz-empty">
+                <p>
+                  По выбранным ответам подходящих программ не нашлось. Попробуйте изменить ответы —
+                  например, снять часть фильтров, — или обсудить выбор с академией.
+                </p>
+                <button type="button" className="btn btn-lime" onClick={openContact}>
+                  Связаться с академией <ArrowRight />
+                </button>
+              </div>
+            ) : (
+              <>
+                <p className="quiz-subtitle">
+                  Подобрали {recommendations.length} программы по вашим ответам. Подробности — на
+                  страницах направлений.
+                </p>
+                <ul className="quiz-results">
+                  {recommendations.map((p) => (
+                    <li key={p.id}>
+                      <a className="quiz-result" href={`#/program/${p.id}`} onClick={onClose}>
+                        <img src={p.image} alt="" loading="lazy" />
+                        <span className="quiz-result-info">
+                          <span className="quiz-result-chip">
+                            {facultyById[p.faculty].chip} · {facultyById[p.faculty].age}
+                          </span>
+                          <span className="quiz-result-title">{p.title}</span>
+                          <span className="quiz-result-meta">
+                            {facultyById[p.faculty].duration} · {facultyById[p.faculty].intensity}
+                          </span>
+                        </span>
+                        <ArrowRight size={18} aria-hidden="true" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className="quiz-result-actions">
+                  <a className="btn btn-outline-dark" href="#/programs" onClick={onClose}>
+                    Смотреть весь каталог
                   </a>
-                </li>
-              ))}
-            </ul>
-            <a className="btn btn-outline-dark quiz-all" href="#/" onClick={onClose}>
-              Смотреть весь каталог
-            </a>
+                  <button type="button" className="btn btn-lime" onClick={openContact}>
+                    Обсудить выбор с академией <ArrowRight />
+                  </button>
+                </div>
+              </>
+            )}
           </>
         )}
       </div>

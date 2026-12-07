@@ -1,235 +1,344 @@
-export type CategoryId = 'dev' | 'data' | 'design' | 'business' | 'security';
+const base = import.meta.env.BASE_URL;
 
-export interface Category {
-  id: CategoryId;
+export type FacultyId = 'prep' | 'tech' | 'graph';
+
+export interface Faculty {
+  id: FacultyId;
   title: string;
+  chip: string;
+  age: string;
+  description: string;
+  duration: string;
+  intensity: string;
+  groupSize: string;
+  projects: string;
+  priceMonthly: string;
+  priceYear: string | null;
   accent: string;
 }
 
-export type ProgramFormat = 'Очно' | 'Онлайн' | 'Смешанный';
-export type ProgramLevel = 'Начальный' | 'Средний' | 'Продвинутый';
+export const faculties: Faculty[] = [
+  {
+    id: 'prep',
+    title: 'Подготовительный факультет',
+    chip: 'Подготовительный',
+    age: '7–10 лет',
+    description: 'Первые шаги в технологиях: компьютерная грамотность, логика, простые проекты и игры.',
+    duration: '3 года',
+    intensity: '3 ч/нед · 108 ч/год',
+    groupSize: '6–12 учеников',
+    projects: '30+ проектов за курс',
+    priceMonthly: '6 000 ₽/мес',
+    priceYear: null,
+    accent: '#D9F478',
+  },
+  {
+    id: 'tech',
+    title: 'Технический факультет',
+    chip: 'Технический',
+    age: '11–17 лет',
+    description: 'Программирование на C++, C#, Python и Java, приложения, игры, нейросети и сети.',
+    duration: '3–5 лет',
+    intensity: '4 ч/нед · 135 ч/год',
+    groupSize: '6–12 учеников',
+    projects: '50+ проектов за курс',
+    priceMonthly: '7 000 ₽/мес',
+    priceYear: '6 700 ₽/мес при оплате за год',
+    accent: '#3445DB',
+  },
+  {
+    id: 'graph',
+    title: 'Графический факультет',
+    chip: 'Графический',
+    age: '11–17 лет',
+    description: 'Дизайн, 3D, анимация и видеомонтаж в Photoshop, Blender, Premiere Pro и Figma.',
+    duration: '3–5 лет',
+    intensity: '4 ч/нед · 135 ч/год',
+    groupSize: '6–12 учеников',
+    projects: '50+ проектов за курс',
+    priceMonthly: '7 000 ₽/мес',
+    priceYear: '6 700 ₽/мес при оплате за год',
+    accent: '#CED6FF',
+  },
+];
+
+export const facultyById: Record<FacultyId, Faculty> = Object.fromEntries(
+  faculties.map((f) => [f.id, f]),
+) as Record<FacultyId, Faculty>;
+
+export type TopicId = 'code' | 'apps' | 'games' | 'web' | 'ai' | 'sec' | 'design' | '3d' | 'video';
+
+export interface Topic {
+  id: TopicId;
+  title: string;
+}
+
+export const topics: Topic[] = [
+  { id: 'code', title: 'Программирование' },
+  { id: 'apps', title: 'Приложения' },
+  { id: 'games', title: 'Игры' },
+  { id: 'web', title: 'Веб' },
+  { id: 'ai', title: 'Нейросети' },
+  { id: 'sec', title: 'Сети и безопасность' },
+  { id: 'design', title: 'Дизайн' },
+  { id: '3d', title: '3D и анимация' },
+  { id: 'video', title: 'Видеомонтаж' },
+];
+
+export const topicById: Record<TopicId, Topic> = Object.fromEntries(
+  topics.map((t) => [t.id, t]),
+) as Record<TopicId, Topic>;
 
 export interface Program {
   id: string;
   title: string;
-  category: CategoryId;
+  faculty: FacultyId;
+  topics: TopicId[];
+  entry: boolean;
   description: string;
-  format: ProgramFormat;
-  duration: string;
-  level: ProgramLevel;
   image: string;
   popular: boolean;
 }
 
-export const categories: Category[] = [
-  { id: 'dev', title: 'Разработка', accent: '#3445DB' },
-  { id: 'data', title: 'Данные и ИИ', accent: '#D9F478' },
-  { id: 'design', title: 'Дизайн', accent: '#CED6FF' },
-  { id: 'business', title: 'Бизнес и управление', accent: '#3445DB' },
-  { id: 'security', title: 'Кибербезопасность', accent: '#CED6FF' },
-];
-
-export const categoryById: Record<CategoryId, Category> = Object.fromEntries(
-  categories.map((c) => [c.id, c]),
-) as Record<CategoryId, Category>;
-
 export const programs: Program[] = [
   {
-    id: 'dev-systems',
-    title: 'Разработка и цифровые системы',
-    category: 'dev',
-    description: 'Программирование, архитектура сервисов и работа с реальными проектами.',
-    format: 'Очно',
-    duration: '9 месяцев',
-    level: 'Начальный',
-    image: `${import.meta.env.BASE_URL}images/card-dev.webp`,
+    id: 'prep-basics',
+    title: 'Основы компьютерной грамотности',
+    faculty: 'prep',
+    topics: ['apps', 'web'],
+    entry: true,
+    description: 'Работа с текстами, графикой и безопасным интернетом. Первые осмысленные проекты.',
+    image: `${base}images/class-1.webp`,
+    popular: false,
+  },
+  {
+    id: 'prep-design',
+    title: 'Основы графического дизайна',
+    faculty: 'prep',
+    topics: ['design'],
+    entry: true,
+    description: 'Создание простых визуальных проектов и первое знакомство с композицией.',
+    image: `${base}images/class-12.webp`,
+    popular: false,
+  },
+  {
+    id: 'prep-web',
+    title: 'Основы веб-дизайна',
+    faculty: 'prep',
+    topics: ['web', 'design'],
+    entry: true,
+    description: 'Основы создания и оформления веб-сайтов в игровом формате.',
+    image: `${base}images/class-7.webp`,
+    popular: false,
+  },
+  {
+    id: 'prep-code',
+    title: 'Основы программирования',
+    faculty: 'prep',
+    topics: ['code'],
+    entry: true,
+    description: 'Введение в программирование и логическое мышление через практику.',
+    image: `${base}images/class-10.webp`,
     popular: true,
   },
   {
-    id: 'dev-web',
-    title: 'Веб-разработка',
-    category: 'dev',
-    description: 'Современный фронтенд и бэкенд: от вёрстки до развёртывания приложений.',
-    format: 'Смешанный',
-    duration: '8 месяцев',
-    level: 'Начальный',
-    image: `${import.meta.env.BASE_URL}images/card-dev-2.webp`,
+    id: 'prep-games',
+    title: 'Основы разработки игр',
+    faculty: 'prep',
+    topics: ['games', 'code'],
+    entry: true,
+    description: 'Создание простых игр и интерактивных проектов.',
+    image: `${base}images/hero-class.webp`,
     popular: false,
   },
   {
-    id: 'dev-mobile',
-    title: 'Мобильная разработка',
-    category: 'dev',
-    description: 'Приложения для iOS и Android, публикация в сторах и работа с API.',
-    format: 'Онлайн',
-    duration: '8 месяцев',
-    level: 'Средний',
-    image: `${import.meta.env.BASE_URL}images/card-dev.webp`,
+    id: 'prep-3d',
+    title: 'Основы 3D-моделирования и анимации',
+    faculty: 'prep',
+    topics: ['3d'],
+    entry: true,
+    description: 'Введение в создание 3D-моделей и анимации.',
+    image: `${base}images/class-13.webp`,
     popular: false,
   },
   {
-    id: 'dev-backend',
-    title: 'Backend-разработка',
-    category: 'dev',
-    description: 'Серверная логика, базы данных и высоконагруженные сервисы.',
-    format: 'Онлайн',
-    duration: '9 месяцев',
-    level: 'Средний',
-    image: `${import.meta.env.BASE_URL}images/card-dev-2.webp`,
-    popular: false,
-  },
-  {
-    id: 'dev-game',
-    title: 'Разработка игр',
-    category: 'dev',
-    description: 'Игровые движки, геймдизайн и командная разработка проектов.',
-    format: 'Смешанный',
-    duration: '10 месяцев',
-    level: 'Средний',
-    image: `${import.meta.env.BASE_URL}images/card-vr.webp`,
-    popular: false,
-  },
-  {
-    id: 'dev-qa',
-    title: 'Тестирование ПО',
-    category: 'dev',
-    description: 'Ручное и автоматизированное тестирование, работа с дефектами.',
-    format: 'Онлайн',
-    duration: '6 месяцев',
-    level: 'Начальный',
-    image: `${import.meta.env.BASE_URL}images/card-dev.webp`,
-    popular: false,
-  },
-  {
-    id: 'data-ai',
-    title: 'Аналитика данных и искусственный интеллект',
-    category: 'data',
-    description: 'Работа с большими данными, машинное обучение и нейросети.',
-    format: 'Очно',
-    duration: '9 месяцев',
-    level: 'Средний',
-    image: `${import.meta.env.BASE_URL}images/card-data.webp`,
+    id: 'tech-code',
+    title: 'Программирование',
+    faculty: 'tech',
+    topics: ['code'],
+    entry: true,
+    description: 'Языки C++, C#, Python и Java. От основ к собственным сервисам и приложениям.',
+    image: `${base}images/class-8.webp`,
     popular: true,
   },
   {
-    id: 'data-ml',
-    title: 'Машинное обучение',
-    category: 'data',
-    description: 'Модели, метрики и пайплайны обучения на практических задачах.',
-    format: 'Онлайн',
-    duration: '10 месяцев',
-    level: 'Продвинутый',
-    image: `${import.meta.env.BASE_URL}images/card-robot.webp`,
+    id: 'tech-apps',
+    title: 'Создание приложений',
+    faculty: 'tech',
+    topics: ['apps', 'code'],
+    entry: true,
+    description: 'Настольные и мобильные приложения — от идеи до работающего продукта.',
+    image: `${base}images/class-6.webp`,
     popular: false,
   },
   {
-    id: 'data-engineer',
-    title: 'Инженерия данных',
-    category: 'data',
-    description: 'Хранилища, ETL-процессы и инфраструктура аналитических систем.',
-    format: 'Смешанный',
-    duration: '9 месяцев',
-    level: 'Продвинутый',
-    image: `${import.meta.env.BASE_URL}images/card-data-2.webp`,
+    id: 'tech-games',
+    title: 'Игровая разработка',
+    faculty: 'tech',
+    topics: ['games', 'code'],
+    entry: true,
+    description: 'Работа с игровыми движками и командная разработка собственных игр.',
+    image: `${base}images/hero-class.webp`,
     popular: false,
   },
   {
-    id: 'data-analyst',
-    title: 'Прикладной анализ данных',
-    category: 'data',
-    description: 'SQL, визуализация и принятие решений на основе данных.',
-    format: 'Онлайн',
-    duration: '7 месяцев',
-    level: 'Начальный',
-    image: `${import.meta.env.BASE_URL}images/card-data-2.webp`,
+    id: 'tech-web',
+    title: 'Веб-разработка и боты',
+    faculty: 'tech',
+    topics: ['web', 'code'],
+    entry: true,
+    description: 'Создание веб-приложений и ботов для реальных задач.',
+    image: `${base}images/class-7.webp`,
     popular: false,
   },
   {
-    id: 'design-ux',
-    title: 'UX/UI и цифровые продукты',
-    category: 'design',
-    description: 'Исследования, проектирование и дизайн современных сервисов.',
-    format: 'Очно',
-    duration: '8 месяцев',
-    level: 'Начальный',
-    image: `${import.meta.env.BASE_URL}images/card-design.webp`,
-    popular: true,
+    id: 'tech-ai',
+    title: 'Нейросети',
+    faculty: 'tech',
+    topics: ['ai', 'code'],
+    entry: false,
+    description: 'Разработка и обучение нейронных сетей на практических задачах.',
+    image: `${base}images/class-5.webp`,
+    popular: false,
   },
   {
-    id: 'design-graphic',
+    id: 'tech-sec',
+    title: 'Сетевое администрирование и кибербезопасность',
+    faculty: 'tech',
+    topics: ['sec'],
+    entry: false,
+    description: 'Создание и защита компьютерных сетей, основы безопасной работы.',
+    image: `${base}images/class-16.webp`,
+    popular: false,
+  },
+  {
+    id: 'graph-design',
     title: 'Графический дизайн',
-    category: 'design',
-    description: 'Композиция, типографика и айдентика для цифровой среды.',
-    format: 'Смешанный',
-    duration: '7 месяцев',
-    level: 'Начальный',
-    image: `${import.meta.env.BASE_URL}images/card-design.webp`,
+    faculty: 'graph',
+    topics: ['design'],
+    entry: true,
+    description: 'Создание визуальных элементов и брендинга в Adobe Photoshop и Figma.',
+    image: `${base}images/class-12.webp`,
+    popular: true,
+  },
+  {
+    id: 'graph-web',
+    title: 'Веб-дизайн',
+    faculty: 'graph',
+    topics: ['web', 'design'],
+    entry: true,
+    description: 'Дизайн и разработка веб-сайтов, удобных и выразительных.',
+    image: `${base}images/class-7.webp`,
     popular: false,
   },
   {
-    id: 'design-motion',
-    title: 'Моушн-дизайн',
-    category: 'design',
-    description: 'Анимация интерфейсов, видеографика и динамические сценарии.',
-    format: 'Онлайн',
-    duration: '8 месяцев',
-    level: 'Средний',
-    image: `${import.meta.env.BASE_URL}images/card-vr.webp`,
+    id: 'graph-3d',
+    title: '3D-моделирование',
+    faculty: 'graph',
+    topics: ['3d'],
+    entry: true,
+    description: 'Создание трёхмерных моделей и сцен в Blender.',
+    image: `${base}images/class-13.webp`,
     popular: false,
   },
   {
-    id: 'business-marketing',
-    title: 'Цифровой маркетинг',
-    category: 'business',
-    description: 'Продвижение продуктов, аналитика каналов и запуск кампаний.',
-    format: 'Онлайн',
-    duration: '6 месяцев',
-    level: 'Начальный',
-    image: `${import.meta.env.BASE_URL}images/card-business.webp`,
+    id: 'graph-anim',
+    title: 'Анимация',
+    faculty: 'graph',
+    topics: ['3d', 'video'],
+    entry: true,
+    description: 'Разработка анимационных проектов от раскадровки до рендера.',
+    image: `${base}images/class-9.webp`,
     popular: false,
   },
   {
-    id: 'business-pm',
-    title: 'Управление IT-проектами',
-    category: 'business',
-    description: 'Методологии, команды и поставка цифровых продуктов в срок.',
-    format: 'Смешанный',
-    duration: '7 месяцев',
-    level: 'Средний',
-    image: `${import.meta.env.BASE_URL}images/card-business.webp`,
+    id: 'graph-master',
+    title: 'Веб-мастеринг',
+    faculty: 'graph',
+    topics: ['web'],
+    entry: false,
+    description: 'Управление и оптимизация веб-сайтов, публикация и поддержка.',
+    image: `${base}images/class-1.webp`,
     popular: false,
   },
   {
-    id: 'business-product',
-    title: 'Продуктовый менеджмент',
-    category: 'business',
-    description: 'От гипотезы до метрик: полный цикл управления продуктом.',
-    format: 'Онлайн',
-    duration: '8 месяцев',
-    level: 'Средний',
-    image: `${import.meta.env.BASE_URL}images/card-business-2.webp`,
+    id: 'graph-video',
+    title: 'Видеомонтаж',
+    faculty: 'graph',
+    topics: ['video'],
+    entry: true,
+    description: 'Создание и редактирование видеоматериалов в Adobe Premiere Pro.',
+    image: `${base}images/class-15.webp`,
     popular: false,
+  },
+];
+
+export interface Teacher {
+  name: string;
+  quote: string;
+  photo: string;
+}
+
+export const teachers: Teacher[] = [
+  {
+    name: 'Антон Старков',
+    quote: 'Освоить можно любой навык, главное — приложить достаточно усилий!',
+    photo: `${base}images/teacher-starkov.webp`,
   },
   {
-    id: 'security-info',
-    title: 'Защита информации',
-    category: 'security',
-    description: 'Криптография, политики безопасности и защита инфраструктуры.',
-    format: 'Очно',
-    duration: '9 месяцев',
-    level: 'Средний',
-    image: `${import.meta.env.BASE_URL}images/card-security.webp`,
-    popular: false,
+    name: 'Евгений Петроченко',
+    quote: 'Вдохновляю на изучение, открываю двери в IT!',
+    photo: `${base}images/teacher-petrochenko.webp`,
   },
   {
-    id: 'security-pentest',
-    title: 'Тестирование на проникновение',
-    category: 'security',
-    description: 'Поиск уязвимостей, аудит систем и отчётность для команд.',
-    format: 'Смешанный',
-    duration: '10 месяцев',
-    level: 'Продвинутый',
-    image: `${import.meta.env.BASE_URL}images/card-security.webp`,
-    popular: false,
+    name: 'Виктория Лабузова',
+    quote: 'Строим будущее с каждым кодом!',
+    photo: `${base}images/teacher-labuzova.webp`,
   },
+  {
+    name: 'Пётр Кривенький',
+    quote: 'IT — это творчество, вдохновение и бесконечные возможности!',
+    photo: `${base}images/teacher-krivenkiy.webp`,
+  },
+  {
+    name: 'Никита Куликов',
+    quote: 'Вопросы есть, ответы тоже найдутся!',
+    photo: `${base}images/teacher-kulikov.webp`,
+  },
+  {
+    name: 'Вадим Астафуров',
+    quote: 'IT — это творчество, свобода и безграничные возможности!',
+    photo: `${base}images/teacher-astafurov.webp`,
+  },
+];
+
+export const contacts = {
+  phones: ['+7 (383) 227-87-08', '+7 (383) 299-45-52'],
+  phoneHrefs: ['tel:+73832278708', 'tel:+73832994552'],
+  email: '2994552@mail.ru',
+  telegram: 'https://t.me/nait_nsk',
+  vk: 'https://vk.com/nait_nsk',
+  reviews: 'https://наит.рф/otzyvy/',
+  gallery: 'https://наит.рф/fotogalereya/',
+  site: 'https://наит.рф',
+  address: 'Новосибирск, Красный проспект, 320/1',
+  hours: ['пн–пт 9:00–20:00', 'сб–вс 9:00–18:00'],
+  license: 'Л035-01199-54/01083384',
+};
+
+export const partnerLogos = [
+  { name: 'Сбер', logo: `${base}images/logo-sber.webp` },
+  { name: 'Тинькофф', logo: `${base}images/logo-tinkoff.webp` },
+  { name: 'Яндекс', logo: `${base}images/logo-yandex.webp` },
+  { name: 'Kaspersky', logo: `${base}images/logo-kaspersky.webp` },
 ];

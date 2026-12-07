@@ -11,8 +11,8 @@ export function CareerQuizBanner({ onOpenQuiz }: CareerQuizBannerProps) {
       <div className="banner on-dark reveal">
         <img
           className="banner-image"
-          src={import.meta.env.BASE_URL + "images/banner-arch.webp"}
-          alt="Архитектурная фотография кампуса академии"
+          src={import.meta.env.BASE_URL + "images/class-14.webp"}
+          alt="Преподаватель НАИТ помогает ученице за компьютером"
           loading="lazy"
         />
         <div className="banner-content">

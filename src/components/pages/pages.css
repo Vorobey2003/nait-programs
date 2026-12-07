@@ -1,0 +1,305 @@
+.page-head {
+  padding-top: 64px;
+  padding-bottom: 8px;
+  max-width: 760px;
+}
+
+.page-overtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.page-title {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+
+.page-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.page-section {
+  padding-top: 64px;
+}
+
+.page-subtitle {
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+
+.page-note {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  max-width: 720px;
+}
+
+.page-note a,
+.approach-list a {
+  color: var(--cobalt);
+}
+.page-note a:hover,
+.approach-list a:hover { text-decoration: underline; }
+
+/* ---- approach blocks ---- */
+.approach-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.approach-list li {
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid rgba(24, 25, 29, 0.08);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.approach-list strong { font-size: 16px; font-weight: 800; }
+
+.approach-list span {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* ---- teachers ---- */
+.teacher-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.teacher-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  background: var(--white);
+  border: 1px solid rgba(24, 25, 29, 0.08);
+  border-radius: var(--radius-md);
+}
+
+.teacher-list img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+
+.teacher-list strong { font-size: 16px; font-weight: 800; }
+
+.teacher-list span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* ---- gallery ---- */
+.space-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.space-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+/* ---- admission steps ---- */
+.admission-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.admission-steps li,
+.stages-list li {
+  display: flex;
+  gap: 20px;
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid rgba(24, 25, 29, 0.08);
+  border-radius: var(--radius-md);
+}
+
+.admission-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.admission-steps strong,
+.stages-list strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.admission-steps p,
+.stages-list p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.stages-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.stages-list li:nth-child(2) .admission-number { background: var(--graphite); }
+.stages-list li:nth-child(3) .admission-number { background: var(--graphite); }
+.stages-list li:nth-child(4) .admission-number { background: var(--graphite); }
+
+/* ---- price list ---- */
+.price-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.price-list li {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  background: var(--white);
+  border: 1px solid rgba(24, 25, 29, 0.08);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.price-list strong { font-size: 17px; font-weight: 800; }
+
+.price-age {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--cobalt);
+}
+
+.price-details {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.price-values {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.price-values b { color: var(--graphite); font-size: 15px; }
+
+/* ---- faq ---- */
+.faq-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.faq-list li {
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid rgba(24, 25, 29, 0.08);
+  border-radius: var(--radius-md);
+}
+
+.faq-list strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.faq-list p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ---- page cta ---- */
+.page-cta { padding: 64px 0 80px; }
+
+.page-cta-box {
+  background: var(--graphite);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+@media (max-width: 1024px) {
+  .teacher-list { grid-template-columns: repeat(2, 1fr); }
+  .price-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page-head { padding-top: 48px; }
+  .approach-list,
+  .admission-steps,
+  .stages-list,
+  .faq-list { grid-template-columns: 1fr; }
+  .teacher-list { grid-template-columns: 1fr; }
+  .space-gallery { grid-template-columns: 1fr; }
+  .page-cta-box { padding: 32px 24px; }
+}

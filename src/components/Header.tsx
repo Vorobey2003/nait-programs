@@ -1,22 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
-import { Menu, Search, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Menu, Phone, Search, X } from 'lucide-react';
+import { contacts } from '../data/programs';
 import './Header.css';
 
 interface HeaderProps {
+  path: string;
   onOpenSearch: () => void;
 }
 
 const navItems = [
-  { label: 'Об академии', href: '#/about' },
-  { label: 'Программы', href: '#/', active: true },
-  { label: 'Поступление', href: '#/admission' },
-  { label: 'Студенческая жизнь', href: '#/life' },
-  { label: 'Проекты', href: '#/projects' },
+  { label: 'Об академии', href: '#/about', route: '/about' },
+  { label: 'Программы', href: '#/programs', route: '/programs' },
+  { label: 'Поступление', href: '#/admission', route: '/admission' },
+  { label: 'Студенческая жизнь', href: '#/life', route: '/life' },
+  { label: 'Проекты', href: '#/projects', route: '/projects' },
 ];
 
-export function Header({ onOpenSearch }: HeaderProps) {
+export function Header({ path, onOpenSearch }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -30,6 +31,11 @@ export function Header({ onOpenSearch }: HeaderProps) {
       document.body.style.overflow = '';
     };
   }, [menuOpen]);
+
+  const isActive = (route: string) =>
+    route === '/programs'
+      ? path === '/programs' || path.startsWith('/program')
+      : path === route;
 
   return (
     <header className="header">
@@ -45,16 +51,19 @@ export function Header({ onOpenSearch }: HeaderProps) {
         </a>
 
         <nav className="header-nav" aria-label="Основная навигация">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className={item.active ? 'header-link is-active' : 'header-link'}
-              aria-current={item.active ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const active = isActive(item.route);
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                className={active ? 'header-link is-active' : 'header-link'}
+                aria-current={active ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="header-actions">
@@ -66,8 +75,9 @@ export function Header({ onOpenSearch }: HeaderProps) {
           >
             <Search size={20} />
           </button>
-          <a className="header-cabinet" href="#/account">
-            Личный кабинет
+          <a className="header-phone" href={contacts.phoneHrefs[0]}>
+            <Phone size={15} aria-hidden="true" />
+            {contacts.phones[0]}
           </a>
           <button
             type="button"
@@ -82,7 +92,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
       </div>
 
       {menuOpen && (
-        <div className="header-mobile" role="dialog" aria-modal="true" aria-label="Меню" ref={menuRef}>
+        <div className="header-mobile" role="dialog" aria-modal="true" aria-label="Меню">
           <div className="header-mobile-top">
             <span className="header-logo">наит.</span>
             <button
@@ -99,18 +109,18 @@ export function Header({ onOpenSearch }: HeaderProps) {
               <a
                 key={item.label}
                 href={item.href}
-                className={item.active ? 'header-mobile-link is-active' : 'header-mobile-link'}
+                className={
+                  isActive(item.route)
+                    ? 'header-mobile-link is-active'
+                    : 'header-mobile-link'
+                }
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
               </a>
             ))}
-            <a
-              href="#/account"
-              className="header-mobile-link header-mobile-cabinet"
-              onClick={() => setMenuOpen(false)}
-            >
-              Личный кабинет
+            <a className="header-mobile-link" href={contacts.phoneHrefs[0]}>
+              <Phone size={18} aria-hidden="true" /> {contacts.phones[0]}
             </a>
             <button
               type="button"

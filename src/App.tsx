@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { ProgramFilters } from './components/ProgramFilters';
-import { ProgramGrid } from './components/ProgramGrid';
-import { CareerQuizBanner } from './components/CareerQuizBanner';
+import { Home } from './components/Home';
+import { CatalogPage } from './components/CatalogPage';
+import { ProgramPage } from './components/ProgramPage';
+import { AboutPage } from './components/pages/AboutPage';
+import { AdmissionPage } from './components/pages/AdmissionPage';
+import { LifePage } from './components/pages/LifePage';
+import { ProjectsPage } from './components/pages/ProjectsPage';
+import { HowItWorksPage } from './components/pages/HowItWorksPage';
 import { SearchOverlay } from './components/SearchOverlay';
 import { QuizModal } from './components/QuizModal';
-import { ProgramPage } from './components/ProgramPage';
-import { useReveal } from './hooks/useReveal';
-import type { CategoryId } from './data/programs';
-import { programs } from './data/programs';
+import { ContactModal } from './components/ContactModal';
 
 function useHashRoute() {
   const [hash, setHash] = useState(() => window.location.hash);
@@ -25,56 +26,57 @@ export default function App() {
   const hash = useHashRoute();
   const [searchOpen, setSearchOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   const openSearch = useCallback(() => setSearchOpen(true), []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
   const openQuiz = useCallback(() => setQuizOpen(true), []);
   const closeQuiz = useCallback(() => setQuizOpen(false), []);
-
-  const programMatch = hash.match(/^#\/program\/([\w-]+)/);
+  const openContact = useCallback(() => setContactOpen(true), []);
+  const closeContact = useCallback(() => setContactOpen(false), []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [hash]);
 
+  const programMatch = hash.match(/^#\/program\/([\w-]+)/);
+  const path = programMatch ? programMatch[0] : hash.replace(/#/, '') || '/';
+
+  let page: React.ReactNode;
+  if (programMatch) {
+    page = <ProgramPage id={programMatch[1]} onOpenContact={openContact} />;
+  } else {
+    switch (path) {
+      case '/programs':
+        page = <CatalogPage onOpenQuiz={openQuiz} />;
+        break;
+      case '/about':
+        page = <AboutPage />;
+        break;
+      case '/admission':
+        page = <AdmissionPage onOpenQuiz={openQuiz} onOpenContact={openContact} />;
+        break;
+      case '/life':
+        page = <LifePage />;
+        break;
+      case '/projects':
+        page = <ProjectsPage />;
+        break;
+      case '/how-it-works':
+        page = <HowItWorksPage />;
+        break;
+      default:
+        page = <Home onOpenQuiz={openQuiz} onOpenContact={openContact} />;
+    }
+  }
+
   return (
     <>
-      <Header onOpenSearch={openSearch} />
-      {programMatch ? (
-        <ProgramPage id={programMatch[1]} onOpenQuiz={openQuiz} />
-      ) : (
-        <CatalogPage hash={hash} onOpenQuiz={openQuiz} />
-      )}
+      <Header path={path} onOpenSearch={openSearch} />
+      {page}
       {searchOpen && <SearchOverlay onClose={closeSearch} />}
-      {quizOpen && <QuizModal onClose={closeQuiz} />}
+      {quizOpen && <QuizModal onClose={closeQuiz} onOpenContact={openContact} />}
+      {contactOpen && <ContactModal onClose={closeContact} />}
     </>
-  );
-}
-
-function CatalogPage({ hash, onOpenQuiz }: { hash: string; onOpenQuiz: () => void }) {
-  const [active, setActive] = useState<CategoryId | 'all'>('all');
-
-  const counts = {
-    all: programs.length,
-    dev: programs.filter((p) => p.category === 'dev').length,
-    data: programs.filter((p) => p.category === 'data').length,
-    design: programs.filter((p) => p.category === 'design').length,
-    business: programs.filter((p) => p.category === 'business').length,
-    security: programs.filter((p) => p.category === 'security').length,
-  };
-
-  const visible = active === 'all' ? programs.filter((p) => p.popular) : programs.filter((p) => p.category === active);
-  const showAll = hash === '#/programs';
-  const list = showAll ? (active === 'all' ? programs : visible) : visible;
-
-  useReveal([active, showAll]);
-
-  return (
-    <main>
-      <Hero onPickProgram={onOpenQuiz} />
-      <ProgramFilters active={active} counts={counts} onChange={setActive} />
-      <ProgramGrid programs={list} isFiltered={showAll || active !== 'all'} />
-      <CareerQuizBanner onOpenQuiz={onOpenQuiz} />
-    </main>
   );
 }

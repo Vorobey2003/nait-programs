@@ -1,19 +1,19 @@
-import { ArrowLeft, ArrowRight, Calendar, Clock, Gauge } from 'lucide-react';
-import { categoryById, programs } from '../data/programs';
+import { ArrowLeft, ArrowRight, Clock, GraduationCap, Users, Wallet } from 'lucide-react';
+import { facultyById, programs, topicById } from '../data/programs';
 import './ProgramPage.css';
 
 interface ProgramPageProps {
   id: string;
-  onOpenQuiz: () => void;
+  onOpenContact: () => void;
 }
 
-export function ProgramPage({ id, onOpenQuiz }: ProgramPageProps) {
+export function ProgramPage({ id, onOpenContact }: ProgramPageProps) {
   const program = programs.find((p) => p.id === id);
 
   if (!program) {
     return (
       <main className="program-page container">
-        <a className="program-back" href="#/">
+        <a className="program-back" href="#/programs">
           <ArrowLeft size={16} /> Каталог программ
         </a>
         <h1 className="program-title">Программа не найдена</h1>
@@ -22,12 +22,12 @@ export function ProgramPage({ id, onOpenQuiz }: ProgramPageProps) {
     );
   }
 
-  const category = categoryById[program.category];
-  const related = programs.filter((p) => p.category === program.category && p.id !== program.id).slice(0, 3);
+  const faculty = facultyById[program.faculty];
+  const related = programs.filter((p) => p.faculty === program.faculty && p.id !== program.id).slice(0, 3);
 
   return (
     <main className="program-page container">
-      <a className="program-back" href="#/">
+      <a className="program-back" href="#/programs">
         <ArrowLeft size={16} /> Каталог программ
       </a>
       <div className="program-hero on-dark reveal in">
@@ -35,44 +35,91 @@ export function ProgramPage({ id, onOpenQuiz }: ProgramPageProps) {
         <div className="program-hero-overlay" aria-hidden="true" />
         <div className="program-hero-content">
           <div className="program-chips">
-            <span className="card-chip card-chip-category">{category.title}</span>
-            <span className="card-chip card-chip-format">{program.format}</span>
+            <span className="card-chip card-chip-category">{faculty.chip}</span>
+            <span className="card-chip card-chip-format">{faculty.age}</span>
           </div>
           <h1 className="program-title">{program.title}</h1>
           <p className="program-description">{program.description}</p>
           <dl className="program-meta">
             <div className="program-meta-item">
-              <Calendar size={18} aria-hidden="true" />
+              <Users size={18} aria-hidden="true" />
               <div>
                 <dt>Формат</dt>
-                <dd>{program.format}</dd>
+                <dd>Очно · {faculty.groupSize}</dd>
               </div>
             </div>
             <div className="program-meta-item">
               <Clock size={18} aria-hidden="true" />
               <div>
                 <dt>Длительность</dt>
-                <dd>{program.duration}</dd>
+                <dd>{faculty.duration} · {faculty.intensity}</dd>
               </div>
             </div>
             <div className="program-meta-item">
-              <Gauge size={18} aria-hidden="true" />
+              <GraduationCap size={18} aria-hidden="true" />
               <div>
-                <dt>Уровень</dt>
-                <dd>{program.level}</dd>
+                <dt>Практика</dt>
+                <dd>{faculty.projects}</dd>
+              </div>
+            </div>
+            <div className="program-meta-item">
+              <Wallet size={18} aria-hidden="true" />
+              <div>
+                <dt>Стоимость</dt>
+                <dd>{faculty.priceMonthly}</dd>
               </div>
             </div>
           </dl>
-          <button type="button" className="btn btn-lime" onClick={onOpenQuiz}>
-            Подобрать программу <ArrowRight />
+          <button type="button" className="btn btn-lime program-cta" onClick={onOpenContact}>
+            Записать ребёнка <ArrowRight />
           </button>
         </div>
       </div>
 
+      <section className="program-details" aria-labelledby="details-title">
+        <div className="program-details-grid">
+          <div>
+            <h2 className="program-details-title" id="details-title">
+              Что входит в программу
+            </h2>
+            <p className="program-details-text">{faculty.description}</p>
+            <div className="program-topics">
+              {program.topics.map((t) => (
+                <span key={t} className="program-topic-chip">
+                  {topicById[t].title}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="program-price-box">
+            <h3>Стоимость факультета</h3>
+            <ul>
+              <li>
+                <span>Помесячная оплата</span>
+                <strong>{faculty.priceMonthly}</strong>
+              </li>
+              {faculty.priceYear && (
+                <li>
+                  <span>При оплате за год</span>
+                  <strong>{faculty.priceYear}</strong>
+                </li>
+              )}
+            </ul>
+            <p className="program-price-note">
+              Действуют скидки для многодетных семей и при оплате периода одним платежом. Точные
+              условия уточняйте в академии.
+            </p>
+            <button type="button" className="btn btn-lime" onClick={onOpenContact}>
+              Задать вопрос <ArrowRight />
+            </button>
+          </div>
+        </div>
+      </section>
+
       {related.length > 0 && (
         <section className="program-related" aria-labelledby="related-title">
           <h2 className="program-related-title" id="related-title">
-            Ещё в направлении «{category.title}»
+            Ещё на {faculty.chip.toLowerCase()} факультете
           </h2>
           <ul className="program-related-list">
             {related.map((p) => (
@@ -81,9 +128,7 @@ export function ProgramPage({ id, onOpenQuiz }: ProgramPageProps) {
                   <img src={p.image} alt="" loading="lazy" />
                   <div>
                     <h3>{p.title}</h3>
-                    <p>
-                      {p.format} · {p.duration}
-                    </p>
+                    <p>{faculty.age} · {faculty.intensity}</p>
                   </div>
                   <ArrowRight size={18} aria-hidden="true" />
                 </a>

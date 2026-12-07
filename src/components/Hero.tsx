@@ -2,28 +2,28 @@ import { ArrowRight, GraduationCap, Layers, Play, Users } from 'lucide-react';
 import './Hero.css';
 
 interface HeroProps {
-  onPickProgram: () => void;
+  onOpenQuiz: () => void;
 }
 
-export function Hero({ onPickProgram }: HeroProps) {
+export function Hero({ onOpenQuiz }: HeroProps) {
   return (
     <section className="hero on-dark">
       <div className="hero-inner container">
         <div className="hero-content reveal in">
-          <p className="hero-overtitle">Каталог программ</p>
+          <p className="hero-overtitle">Академия технологий для детей и подростков</p>
           <h1 className="hero-title">
-            Образовательные
+            Учись<span className="hero-dot">.</span>
             <br />
-            программы
+            Создавай<span className="hero-dot">.</span>
             <br />
-            наит<span className="hero-dot">.</span>
+            Меняй мир<span className="hero-dot">.</span>
           </h1>
           <p className="hero-description">
-            Современные программы в сфере IT, дизайна и искусственного интеллекта. Практика, проекты
-            и реальный опыт с первого курса.
+            НАИТ — Новосибирская академия информационных технологий. Программирование, дизайн и 3D
+            для ребят 7–17 лет: небольшие группы, практика и проекты, которые видно родителям.
           </p>
           <div className="hero-actions">
-            <button type="button" className="btn btn-lime" onClick={onPickProgram}>
+            <button type="button" className="btn btn-lime" onClick={onOpenQuiz}>
               Подобрать программу <ArrowRight />
             </button>
             <a href="#/how-it-works" className="btn btn-outline-light">
@@ -34,25 +34,25 @@ export function Hero({ onPickProgram }: HeroProps) {
             <div className="hero-stat">
               <Layers className="hero-stat-icon" aria-hidden="true" />
               <div>
-                <dt className="visually-hidden">Направлений</dt>
-                <dd className="hero-stat-value">12</dd>
-                <dd className="hero-stat-label">направлений</dd>
+                <dt className="visually-hidden">Факультетов</dt>
+                <dd className="hero-stat-value">3</dd>
+                <dd className="hero-stat-label">факультета</dd>
               </div>
             </div>
             <div className="hero-stat">
               <GraduationCap className="hero-stat-icon" aria-hidden="true" />
               <div>
-                <dt className="visually-hidden">Программ</dt>
-                <dd className="hero-stat-value">20+</dd>
-                <dd className="hero-stat-label">программ</dd>
+                <dt className="visually-hidden">Возраст учеников</dt>
+                <dd className="hero-stat-value">7–17</dd>
+                <dd className="hero-stat-label">лет</dd>
               </div>
             </div>
             <div className="hero-stat">
               <Users className="hero-stat-icon" aria-hidden="true" />
               <div>
-                <dt className="visually-hidden">Студентов</dt>
-                <dd className="hero-stat-value">1 200+</dd>
-                <dd className="hero-stat-label">студентов</dd>
+                <dt className="visually-hidden">Размер группы</dt>
+                <dd className="hero-stat-value">6–12</dd>
+                <dd className="hero-stat-label">в группе</dd>
               </div>
             </div>
           </dl>
@@ -81,10 +81,10 @@ export function Hero({ onPickProgram }: HeroProps) {
           </svg>
           <img
             className="hero-photo"
-            src={import.meta.env.BASE_URL + "images/hero-student.webp"}
-            alt=""
-            width="640"
-            height="640"
+            src={import.meta.env.BASE_URL + 'images/hero-class.webp'}
+            alt="Ученик НАИТ за занятием в компьютерном классе"
+            width="760"
+            height="520"
           />
         </div>
       </div>

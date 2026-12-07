@@ -1,25 +1,23 @@
-import { BarChart3, Box, Code2, PenTool, Shield } from 'lucide-react';
-import type { CategoryId } from '../data/programs';
-import { categories } from '../data/programs';
+import { Cpu, GraduationCap, Palette } from 'lucide-react';
+import type { FacultyId } from '../data/programs';
+import { faculties } from '../data/programs';
 import './ProgramFilters.css';
 
-const icons: Record<CategoryId, typeof Code2> = {
-  dev: Code2,
-  data: Box,
-  design: PenTool,
-  business: BarChart3,
-  security: Shield,
+const icons: Record<FacultyId, typeof Cpu> = {
+  prep: GraduationCap,
+  tech: Cpu,
+  graph: Palette,
 };
 
 interface ProgramFiltersProps {
-  active: CategoryId | 'all';
-  counts: Record<CategoryId | 'all', number>;
-  onChange: (next: CategoryId | 'all') => void;
+  active: FacultyId | 'all';
+  counts: Record<FacultyId | 'all', number>;
+  onChange: (next: FacultyId | 'all') => void;
 }
 
 export function ProgramFilters({ active, counts, onChange }: ProgramFiltersProps) {
   return (
-    <div className="filters container reveal" role="group" aria-label="Фильтры программ">
+    <div className="filters container reveal" role="group" aria-label="Фильтры по факультетам">
       <button
         type="button"
         className={active === 'all' ? 'filter-chip is-active' : 'filter-chip'}
@@ -28,19 +26,20 @@ export function ProgramFilters({ active, counts, onChange }: ProgramFiltersProps
       >
         Все программы <span className="filter-count">{counts.all}</span>
       </button>
-      {categories.map((cat) => {
-        const Icon = icons[cat.id];
-        const isActive = active === cat.id;
+      {faculties.map((faculty) => {
+        const Icon = icons[faculty.id];
+        const isActive = active === faculty.id;
         return (
           <button
-            key={cat.id}
+            key={faculty.id}
             type="button"
             className={isActive ? 'filter-chip is-active' : 'filter-chip'}
-            onClick={() => onChange(cat.id)}
+            onClick={() => onChange(faculty.id)}
             aria-pressed={isActive}
           >
             <Icon size={18} aria-hidden="true" />
-            {cat.title} <span className="filter-count">{counts[cat.id]}</span>
+            {faculty.chip} · {faculty.age}{' '}
+            <span className="filter-count">{counts[faculty.id]}</span>
           </button>
         );
       })}

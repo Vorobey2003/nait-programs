@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { categoryById, programs } from '../data/programs';
+import { facultyById, programs } from '../data/programs';
 import './SearchOverlay.css';
 
 interface SearchOverlayProps {
@@ -19,7 +19,7 @@ export function SearchOverlay({ onClose }: SearchOverlayProps) {
         (p) =>
           p.title.toLowerCase().includes(q) ||
           p.description.toLowerCase().includes(q) ||
-          categoryById[p.category].title.toLowerCase().includes(q),
+          facultyById[p.faculty].title.toLowerCase().includes(q),
       )
       .slice(0, 8);
   }, [query]);
@@ -46,7 +46,7 @@ export function SearchOverlay({ onClose }: SearchOverlayProps) {
           <input
             ref={inputRef}
             type="search"
-            placeholder="Найти программу, направление…"
+            placeholder="Найти программу, факультет…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Поиск по каталогу"
@@ -60,13 +60,8 @@ export function SearchOverlay({ onClose }: SearchOverlayProps) {
             <p className="search-empty">Ничего не найдено. Попробуйте другой запрос.</p>
           )}
           {results.map((p) => (
-            <a
-              key={p.id}
-              className="search-result"
-              href={`#/program/${p.id}`}
-              onClick={onClose}
-            >
-              <span className="search-result-chip">{categoryById[p.category].title}</span>
+            <a key={p.id} className="search-result" href={`#/program/${p.id}`} onClick={onClose}>
+              <span className="search-result-chip">{facultyById[p.faculty].chip}</span>
               <span className="search-result-title">{p.title}</span>
               <ArrowRight size={16} aria-hidden="true" />
             </a>

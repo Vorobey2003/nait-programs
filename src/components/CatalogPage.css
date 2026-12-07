@@ -1,0 +1,29 @@
+.catalog-head {
+  padding-top: 64px;
+  max-width: 720px;
+}
+
+.catalog-overtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.catalog-title {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+
+.catalog-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .catalog-head { padding-top: 48px; }
+}
